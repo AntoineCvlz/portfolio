@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { Inter } from 'next/font/google';
 
 import { Footer } from '@/components/footer';
 import { Header } from '@/components/header';
@@ -6,6 +7,9 @@ import { profile, socials } from '@/data/profile';
 import { SITE_URL } from '@/lib/site';
 import { themeScript } from '@/lib/theme-script';
 import './globals.css';
+
+// Police variable auto-hébergée par Next (un seul fichier, sous-ensemble latin).
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -42,7 +46,7 @@ const personSchema = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" suppressHydrationWarning>
+    <html lang="fr" className={inter.variable} suppressHydrationWarning>
       <head>
         {/* Thème clair/sombre appliqué avant l’affichage, sans dépendance. */}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />

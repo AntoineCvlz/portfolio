@@ -205,7 +205,7 @@ Privilégier :
 - Le minimum de JavaScript côté client.
 - Les images optimisées.
 - Le chargement différé des ressources pertinentes.
-- Les polices système (aucun fichier de police à télécharger).
+- Une seule police (Inter variable, auto-hébergée via next/font, sous-ensemble latin).
 - Les animations légères.
 - Une bonne stabilité visuelle.
 
