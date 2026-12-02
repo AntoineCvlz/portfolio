@@ -69,7 +69,7 @@ Prévoir un thème clair et un thème sombre si cela reste cohérent avec le des
 - Next.js (App Router) : framework React, routing, SEO, rendu optimisé.
 - TypeScript : typage strict et maintenabilité.
 - Tailwind CSS : design system, styles et responsive design.
-- Motion (anciennement Framer Motion) : animations, transitions, interactions.
+- Animations en CSS (Tailwind) ; Motion (anciennement Framer Motion) uniquement si une interaction le justifie (non installé actuellement).
 - shadcn/ui : composants UI personnalisables.
 - Lucide React : bibliothèque d'icônes.
 - Markdown / MDX : contenu éditorial.
@@ -205,11 +205,18 @@ Privilégier :
 - Le minimum de JavaScript côté client.
 - Les images optimisées.
 - Le chargement différé des ressources pertinentes.
-- Les polices optimisées.
+- Les polices système (aucun fichier de police à télécharger).
 - Les animations légères.
 - Une bonne stabilité visuelle.
 
 Éviter les dépendances inutiles.
+
+### Écoconception
+
+- Garder uniquement les dépendances nécessaires (un petit script ou quelques lignes de code plutôt qu'un paquet).
+- Images pré-optimisées dans `public/` (WebP, au plus 2× la taille d'affichage).
+- Pas de traceurs, de vidéos ni de services tiers sans réelle utilité.
+- Mesurer le poids des pages après chaque ajout significatif.
 
 ## 8. Accessibilité
 

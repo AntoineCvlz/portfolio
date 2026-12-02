@@ -15,6 +15,9 @@ export function OrgLogo({ name, logo, className }: { name: string; logo?: Logo; 
           alt=""
           width={40}
           height={40}
+          // Fichiers déjà optimisés (WebP 80 px) : pas de transformation à la volée côté serveur.
+          unoptimized
+          loading="lazy"
           className={cn('size-full', logo.full ? 'object-cover' : 'object-contain')}
         />
       </span>

@@ -45,15 +45,15 @@ Utiliser en priorité :
 - Next.js (App Router).
 - TypeScript.
 - Tailwind CSS.
-- Motion (anciennement Framer Motion).
+- Animations en CSS (Tailwind) ; Motion uniquement si une interaction le justifie vraiment (non installé actuellement).
 - shadcn/ui.
 - Lucide React.
 - Markdown / MDX.
 - Vercel.
 
-Privilégier les Server Components ; n'utiliser `'use client'` que lorsque l'interactivité ou Motion l'exige.
+Privilégier les Server Components ; n'utiliser `'use client'` que lorsque l'interactivité l'exige.
 
-Ne pas ajouter d'autre bibliothèque d'animation que Motion.
+Ne pas ajouter d'autre bibliothèque d'animation que Motion, et seulement si le CSS ne suffit pas.
 
 Respecter les versions et conventions présentes dans le projet.
 
@@ -190,11 +190,18 @@ Privilégier :
 - Un JavaScript minimal.
 - Des images optimisées.
 - Des ressources légères.
-- Des polices adaptées.
+- Les polices système (aucun fichier de police à télécharger).
 - Un chargement efficace.
 - Une bonne stabilité visuelle.
 
 Ne pas ajouter de dépendances lourdes pour des fonctionnalités simples.
+
+### Écoconception
+
+- Garder uniquement les dépendances nécessaires (un petit script ou quelques lignes de code plutôt qu'un paquet).
+- Images pré-optimisées dans `public/` (WebP, au plus 2× la taille d'affichage).
+- Pas de traceurs, de vidéos ni de services tiers sans réelle utilité.
+- Mesurer le poids des pages après chaque ajout significatif.
 
 ## 11. Vérifications
 

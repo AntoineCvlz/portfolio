@@ -16,7 +16,7 @@ export interface SocialLink {
 export type Contract = 'CDI' | 'CDD' | 'Alternance' | 'Stage' | 'Freelance';
 
 /**
- * Logo dans /public/logos (sinon, initiales).
+ * Logo dans /public/logos (sinon, initiales), en WebP 80×80 px (2× l'affichage) pour limiter le poids.
  * `full: true` pour une icône carrée à fond plein (remplit le cadre sans marge).
  */
 export interface Logo {
@@ -94,13 +94,13 @@ export const skills: SkillGroup[] = [
 ];
 
 const LOGOS = {
-  comlink: { src: '/logos/comlink.png' },
-  bilsDeroo: { src: '/logos/bils-deroo.jpg', full: true },
-  cesi: { src: '/logos/cesi.png', full: true },
-  saintLuc: { src: '/logos/saint-luc.png' },
-  oskab: { src: '/logos/oskab.png', full: true },
-  // Emblème recadré depuis arthur-rimbaud.png (logo complet trop horizontal pour un cadre carré).
-  arthurRimbaud: { src: '/logos/arthur-rimbaud-icon.png', full: true },
+  comlink: { src: '/logos/comlink.webp' },
+  bilsDeroo: { src: '/logos/bils-deroo.webp', full: true },
+  cesi: { src: '/logos/cesi.webp', full: true },
+  saintLuc: { src: '/logos/saint-luc.webp' },
+  oskab: { src: '/logos/oskab.webp', full: true },
+  // Emblème seul (le logo complet est trop horizontal pour un cadre carré).
+  arthurRimbaud: { src: '/logos/arthur-rimbaud.webp', full: true },
 } satisfies Record<string, Logo>;
 
 /**
