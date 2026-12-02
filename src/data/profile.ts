@@ -63,7 +63,7 @@ export interface SkillGroup {
 
 export const profile = {
   name: 'Antoine Cuvilliez',
-  role: 'Développeur Web',
+  role: 'Développeur web',
   location: 'Douai, Hauts-de-France',
   /** Accroche courte affichée sous le titre de l'accueil. */
   tagline:
