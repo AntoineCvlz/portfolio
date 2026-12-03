@@ -1,6 +1,7 @@
 import { ArrowUpRight } from 'lucide-react';
 import Image from 'next/image';
 
+import { JsonLd } from '@/components/json-ld';
 import { ProjectList } from '@/components/project-list';
 import { ResumeButton } from '@/components/resume-button';
 import { Reveal } from '@/components/reveal';
@@ -13,6 +14,8 @@ import { experiences } from '@/data/experiences';
 import { profile } from '@/data/profile';
 import { skills } from '@/data/skills';
 import { getProjects } from '@/lib/content';
+import { personJsonLd } from '@/lib/resume';
+import { SITE_URL } from '@/lib/site';
 
 export default async function HomePage() {
   const projects = await getProjects();
@@ -24,6 +27,15 @@ export default async function HomePage() {
 
   return (
     <>
+      {/* Page de profil : Google et les outils de sourcing y lisent le métier, les compétences et le parcours. */}
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'ProfilePage',
+          url: SITE_URL,
+          mainEntity: personJsonLd(),
+        }}
+      />
       <Reveal as="section" aria-labelledby="intro">
         {profile.available && (
           <p className="mb-6 inline-flex items-center gap-2 text-sm text-muted-foreground">

@@ -22,9 +22,11 @@ export const profile = {
   /** Accroche courte affichée sous le titre de l'accueil. */
   tagline:
     'Je développe des applications web qui simplifient le quotidien des équipes qui les utilisent, du front en React.js au back-end en Laravel.',
-  /** Description utilisée pour le SEO par défaut. */
+  /** Titre de la page d'accueil dans Google (nom + métier + mots-clés recherchés par les recruteurs). */
+  seoTitle: 'Antoine Cuvilliez — Développeur web full-stack React & Laravel',
+  /** Description de la page d'accueil dans Google (environ 150 caractères). */
   description:
-    'Portfolio d’Antoine Cuvilliez, développeur web chez COMLINK : parcours, compétences (React.js, Laravel, API REST) et projets.',
+    'Développeur web full-stack (React.js, Laravel, API REST) chez COMLINK à Carvin, formé au CESI de Lille (Bac +5). Projets, parcours et contact.',
   email: 'antoine.cuvilliez@outlook.fr',
   /** Photo de profil dans /public, carrée de préférence (laisser vide pour la masquer). */
   photo: '',

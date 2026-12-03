@@ -4,7 +4,8 @@ import Script from 'next/script';
 
 import { Footer } from '@/components/footer';
 import { Header } from '@/components/header';
-import { profile, socials } from '@/data/profile';
+import { JsonLd } from '@/components/json-ld';
+import { profile } from '@/data/profile';
 import { SITE_URL } from '@/lib/site';
 import { themeScript } from '@/lib/theme-script';
 import './globals.css';
@@ -15,11 +16,17 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'sw
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${profile.name} — ${profile.role}`,
+    default: profile.seoTitle,
     template: `%s — ${profile.name}`,
   },
   description: profile.description,
-  alternates: { canonical: '/' },
+  authors: [{ name: profile.name, url: SITE_URL }],
+  creator: profile.name,
+  alternates: {
+    canonical: '/',
+    // CV lisible par les machines (outils de recrutement, agents IA).
+    types: { 'application/json': '/resume.json' },
+  },
   openGraph: {
     type: 'website',
     locale: 'fr_FR',
@@ -36,13 +43,15 @@ export const viewport: Viewport = {
   ],
 };
 
-const personSchema = {
+/** Site web, relié à la personne décrite sur la page d'accueil. */
+const websiteSchema = {
   '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: profile.name,
-  jobTitle: profile.role,
+  '@type': 'WebSite',
+  '@id': `${SITE_URL}/#website`,
   url: SITE_URL,
-  sameAs: socials.filter((s) => s.key !== 'email').map((s) => s.href),
+  name: profile.name,
+  inLanguage: 'fr-FR',
+  author: { '@id': `${SITE_URL}/#person` },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -55,7 +64,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </Script>
       </head>
       <body className="flex min-h-dvh flex-col font-sans">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }} />
+        <JsonLd data={websiteSchema} />
         <a
           href="#contenu"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded focus:bg-foreground focus:px-3 focus:py-2 focus:text-background"

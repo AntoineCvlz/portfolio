@@ -4,10 +4,13 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 
+import { JsonLd } from '@/components/json-ld';
 import { Mdx } from '@/components/mdx';
 import { Reveal } from '@/components/reveal';
 import { Tags } from '@/components/tags';
+import { profile } from '@/data/profile';
 import { getProject, getProjects } from '@/lib/content';
+import { SITE_URL } from '@/lib/site';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -39,8 +42,36 @@ export default async function ProjectPage({ params }: Props) {
     repo && { label: 'Code source', href: repo },
   ].filter((l): l is { label: string; href: string } => Boolean(l));
 
+  const url = `${SITE_URL}/projets/${project.slug}`;
+
   return (
     <>
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': repo ? 'SoftwareSourceCode' : 'CreativeWork',
+              name: title,
+              description,
+              url,
+              inLanguage: 'fr-FR',
+              keywords: stack.join(', '),
+              author: { '@id': `${SITE_URL}/#person`, '@type': 'Person', name: profile.name },
+              ...(repo && { codeRepository: repo }),
+              ...(cover && { image: `${SITE_URL}${cover}` }),
+            },
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Accueil', item: SITE_URL },
+                { '@type': 'ListItem', position: 2, name: 'Projets', item: `${SITE_URL}/projets` },
+                { '@type': 'ListItem', position: 3, name: title, item: url },
+              ],
+            },
+          ],
+        }}
+      />
       <Link
         href="/projets"
         className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
