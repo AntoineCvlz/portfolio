@@ -1,0 +1,32 @@
+---
+title: 'Lest'
+description: 'A muscle-gain, strength-training and fitness tracker you can use one-handed between sets, even offline.'
+context: 'Personal project'
+---
+
+## The problem
+
+At the gym, you log your workouts one-handed, between sets, often with no signal. Lest brings training, body tracking and nutrition together in one place, so you can follow a muscle-gain phase without juggling several apps.
+
+## Solution
+
+An installable web app (PWA) with a Next.js front end and a Django Ninja API, all running with Docker. It works offline: entries made without a connection show up immediately, stay on the device and are sent in order once the network is back.
+
+<div className="not-prose my-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+  <img src="/projects/lest/bilan.webp" width="360" height="733" loading="lazy" className="h-auto w-full rounded-lg border" alt="Overview: 7-day weight average, pace against the muscle-gain target, activity over the last 8 weeks" />
+  <img src="/projects/lest/statistiques.webp" width="360" height="733" loading="lazy" className="h-auto w-full rounded-lg border" alt="3-month statistics: workouts, duration, volume, sets, records, consecutive weeks" />
+  <img src="/projects/lest/repas.webp" width="360" height="733" loading="lazy" className="h-auto w-full rounded-lg border" alt="Today’s meal log: calories and macros against targets, water intake" />
+  <img src="/projects/lest/corps.webp" width="360" height="733" loading="lazy" className="h-auto w-full rounded-lg border" alt="30-day weight trend: weigh-ins as dots and 7-day average" />
+</div>
+
+## Features
+
+- **Workouts**: sets in a table with the previous session as a reference, one-tap logging, set types, RPE, supersets, rest timer, plate calculator.
+- **Routines and programs**: workout templates, ready-made programs, updating a routine from a completed workout.
+- **Exercises**: a catalogue of 701 illustrated exercises, custom exercises, records (load, estimated 1RM, volume, reps, duration, distance).
+- **Other sports**: running, cycling, swimming… as duration and distance exercises.
+- **Body**: weigh-ins with a 7-day moving average, measurements, progress photos.
+- **Nutrition**: meal and water log, Ciqual food database (Anses), barcode scanning via Open Food Facts, calculated calorie and macro targets.
+- **Overview and statistics**: weight and pace against the target, activity, volume per muscle; every chart has its own summary and data table.
+- **Secure accounts**: email codes, two-factor authentication, passkeys.
+- **User data**: full JSON export, photo archive, account deletion (GDPR).

@@ -15,6 +15,7 @@ const SPRITE = '/icons/tech.svg';
  */
 const ICONS: Record<string, string | LucideIcon> = {
   'API REST': Webhook,
+  'REST API': Webhook,
   Django: 'django',
   'Django Ninja': 'django',
   Docker: 'docker',

@@ -4,15 +4,28 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 import { ThemeToggle } from '@/components/theme-toggle';
-import { navigation, profile } from '@/data/profile';
+import { profile } from '@/data/profile';
+import { alternatePath, routePath, type Locale } from '@/i18n/config';
+import { getDictionary } from '@/i18n/dictionary';
 
-export function Header() {
+export function Header({ locale }: { locale: Locale }) {
   const pathname = usePathname();
+  const dict = getDictionary(locale).nav;
+  const other: Locale = locale === 'fr' ? 'en' : 'fr';
+  const navigation = [
+    { label: dict.projects, href: routePath('projects', locale) },
+    { label: dict.background, href: routePath('background', locale) },
+    { label: dict.about, href: routePath('about', locale) },
+  ];
 
   return (
     <header className="mx-auto w-full max-w-2xl px-5 pt-6 sm:px-6 sm:pt-8">
-      <nav aria-label="Navigation principale" className="flex items-center justify-between gap-4">
-        <Link href="/" className="text-sm font-semibold tracking-tight whitespace-nowrap" aria-label={`${profile.name}, accueil`}>
+      <nav aria-label={dict.label} className="flex items-center justify-between gap-4">
+        <Link
+          href={routePath('home', locale)}
+          className="text-sm font-semibold tracking-tight whitespace-nowrap"
+          aria-label={dict.home(profile.name)}
+        >
           {/* Initiales sur très petit écran pour garder la navigation sur une ligne. */}
           <span className="min-[420px]:hidden" aria-hidden="true">
             {profile.name
@@ -36,7 +49,17 @@ export function Header() {
               </li>
             ))}
           </ul>
-          <ThemeToggle />
+          {/* Lien vers la même page dans l'autre langue (changement de mise en page racine : rechargement complet). */}
+          <a
+            href={alternatePath(pathname, other)}
+            hrefLang={other}
+            lang={other}
+            aria-label={dict.switchLanguage}
+            className="ml-3 text-xs font-medium tracking-wide text-muted-foreground transition-colors hover:text-foreground sm:ml-2"
+          >
+            {dict.switchLanguageShort}
+          </a>
+          <ThemeToggle label={dict.theme} />
         </div>
       </nav>
     </header>

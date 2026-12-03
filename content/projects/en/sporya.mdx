@@ -1,0 +1,29 @@
+---
+title: 'Sporya'
+description: 'A sports performance analysis and tracking platform, built as a complete product: documented architecture, CI/CD and observability.'
+context: 'Personal project'
+role: 'Solo development'
+---
+
+> Status: the technical foundation (infrastructure, CI/CD, observability) is in place; the business modules have not been built yet.
+
+## Context
+
+A personal portfolio project, developed solo, designed to stay achievable by a single person at every stage. Every major technical decision is documented in an ADR and justified by an actual product need.
+
+## The problem
+
+Give clubs, coaches, analysts and players a tool to manage clubs, teams and competitions, follow matches (including live) and analyse individual and team statistics. Football is the first sport, and the platform is designed to become multi-sport.
+
+## Solution
+
+- **Modular monolith**: a single Spring Boot deployable, one Java package per business context, built one module at a time (Auth, then Club, then Match…).
+- **Front end**: React and TypeScript.
+- **Data**: PostgreSQL, with one schema per module.
+- **Real time**: WebSocket for live match tracking.
+- **Infrastructure**: Docker Compose locally and on a VPS, Traefik for TLS in production, GitHub Actions for CI/CD.
+- **Observability**: structured logs, OpenTelemetry, Prometheus and Grafana.
+
+## Approach
+
+The architecture evolved with the project. For example, Kafka was dropped in favour of internal Spring events, which suit a modular monolith better. These decisions are recorded in the repository’s ADRs.

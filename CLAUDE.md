@@ -182,6 +182,14 @@ Ne jamais inventer d'informations personnelles.
 
 Utiliser des placeholders clairement identifiés lorsque des données manquent.
 
+### Langues (français / anglais)
+
+- Le français est servi à la racine (/), l'anglais sous /en, avec des URL traduites (src/i18n/config.ts).
+- Textes de l'interface : src/i18n/dictionary.ts.
+- Données (src/data) : un texte traduisible s'écrit { fr: '…', en: '…' } ; dates au format AAAA-MM.
+- Contenus MDX : version anglaise facultative dans content/projects/en/ et content/pages/en/ (même nom de fichier ; titre, description, cadre, rôle et texte uniquement).
+- Toute nouvelle information doit être ajoutée dans les deux langues.
+
 ## 6. SEO
 
 Le référencement doit être intégré dès le début.

@@ -1,10 +1,14 @@
 /** Types des données du portfolio (voir les autres fichiers de src/data). */
 
+import type { Text } from '@/i18n/config';
+
+export type { Text };
+
 export type SocialKey = 'github' | 'linkedin' | 'email';
 
 export interface SocialLink {
   key: SocialKey;
-  label: string;
+  label: Text;
   href: string;
 }
 
@@ -19,17 +23,18 @@ export interface Logo {
   full?: boolean;
 }
 
+/** Dates au format « AAAA-MM », affichées selon la langue (« Oct. 2026 » / « Oct 2026 »). */
 export interface Experience {
   company: string;
-  role: string;
-  /** Type de contrat (masqué si non renseigné). */
+  role: Text;
+  /** Type de contrat (masqué si non renseigné), traduit à l'affichage. */
   contract?: Contract;
   logo?: Logo;
   location?: string;
   start: string;
   end?: string; // vide = « Aujourd'hui »
-  summary?: string;
-  missions?: string[];
+  summary?: Text;
+  missions?: Text[];
   stack?: string[];
 }
 
@@ -40,18 +45,20 @@ export interface Rncp {
 }
 
 export interface Education {
-  /** Intitulé officiel (titre RNCP lorsqu'il existe). */
-  title: string;
+  /** Intitulé officiel (titre RNCP lorsqu'il existe), avec sa traduction anglaise. */
+  title: Text;
   school: string;
   rncp?: Rncp;
   location?: string;
   logo?: Logo;
   start?: string;
   end: string;
-  description?: string;
+  description?: Text;
 }
 
 export interface SkillGroup {
-  label: string;
-  items: string[];
+  label: Text;
+  /** `true` pour le groupe des langues parlées (exclu des technos mises en avant). */
+  languages?: boolean;
+  items: Text[];
 }

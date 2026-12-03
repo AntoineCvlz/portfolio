@@ -2,6 +2,8 @@ import { OrgLogo } from '@/components/org-logo';
 import { Tags } from '@/components/tags';
 import { Badge } from '@/components/ui/badge';
 import type { Education, Experience, Logo } from '@/data/types';
+import { formatMonth, t, type Locale } from '@/i18n/config';
+import { getDictionary } from '@/i18n/dictionary';
 import { cn } from '@/lib/utils';
 
 /* ------------------------------------------------------------------ */
@@ -26,10 +28,11 @@ function groupBy<T>(items: T[], get: (item: T) => Omit<Group<T>, 'items'>): Grou
   }, []);
 }
 
-function formatRange(start?: string, end?: string) {
-  if (!start) return end ?? '';
-  if (start === end) return start;
-  return `${start} — ${end ?? 'Aujourd’hui'}`;
+/** Période « Oct. 2024 — Oct. 2026 », un seul mois, ou « … — Aujourd’hui » (dates « AAAA-MM »). */
+function formatRange(locale: Locale, start?: string, end?: string) {
+  if (!start) return end ? formatMonth(end, locale) : '';
+  if (start === end) return formatMonth(start, locale);
+  return `${formatMonth(start, locale)} — ${end ? formatMonth(end, locale) : getDictionary(locale).common.today}`;
 }
 
 /**
@@ -86,29 +89,38 @@ function TimelineList<T>({
 /* Expériences                                                         */
 /* ------------------------------------------------------------------ */
 
-export function ExperienceTimeline({ items, compact = false }: { items: Experience[]; compact?: boolean }) {
+export function ExperienceTimeline({
+  items,
+  locale,
+  compact = false,
+}: {
+  items: Experience[];
+  locale: Locale;
+  compact?: boolean;
+}) {
+  const dict = getDictionary(locale).background;
   const groups = groupBy(items, (exp) => ({ name: exp.company, location: exp.location, logo: exp.logo }));
 
   return (
     <TimelineList
       groups={groups}
-      getKey={(exp) => `${exp.role}-${exp.start}`}
+      getKey={(exp) => `${t(exp.role, 'fr')}-${exp.start}`}
       renderItem={(exp) => (
         <>
           <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <span>{exp.role}</span>
-            {exp.contract && <Badge variant="secondary">{exp.contract}</Badge>}
+            <span>{t(exp.role, locale)}</span>
+            {exp.contract && <Badge variant="secondary">{dict.contracts[exp.contract]}</Badge>}
           </p>
-          <p className="mt-0.5 text-sm text-muted-foreground tabular-nums">{formatRange(exp.start, exp.end)}</p>
-          {exp.summary && <p className="mt-2 text-muted-foreground">{exp.summary}</p>}
+          <p className="mt-0.5 text-sm text-muted-foreground tabular-nums">{formatRange(locale, exp.start, exp.end)}</p>
+          {exp.summary && <p className="mt-2 text-muted-foreground">{t(exp.summary, locale)}</p>}
           {!compact && exp.missions && exp.missions.length > 0 && (
             <ul className="mt-3 list-disc space-y-1 pl-5 text-muted-foreground marker:text-border">
               {exp.missions.map((m) => (
-                <li key={m}>{m}</li>
+                <li key={t(m, 'fr')}>{t(m, locale)}</li>
               ))}
             </ul>
           )}
-          {!compact && exp.stack && <Tags items={exp.stack} className="mt-4" />}
+          {!compact && exp.stack && <Tags items={exp.stack} label={getDictionary(locale).projects.techLabel} className="mt-4" />}
         </>
       )}
     />
@@ -119,27 +131,20 @@ export function ExperienceTimeline({ items, compact = false }: { items: Experien
 /* Formation                                                           */
 /* ------------------------------------------------------------------ */
 
-/** Équivalence usuelle des niveaux du cadre national des certifications. */
-const LEVEL_LABEL: Record<number, string> = {
-  4: 'Bac',
-  5: 'Bac +2',
-  6: 'Bac +3',
-  7: 'Bac +5',
-  8: 'Bac +8',
-};
 
-export function EducationTimeline({ items }: { items: Education[] }) {
+export function EducationTimeline({ items, locale }: { items: Education[]; locale: Locale }) {
+  const dict = getDictionary(locale).background;
   const groups = groupBy(items, (ed) => ({ name: ed.school, location: ed.location, logo: ed.logo }));
 
   return (
     <TimelineList
       groups={groups}
-      getKey={(ed) => `${ed.title}-${ed.end}`}
+      getKey={(ed) => `${t(ed.title, 'fr')}-${ed.end}`}
       renderItem={(ed) => (
         <>
-          <p>{ed.title}</p>
+          <p>{t(ed.title, locale)}</p>
           <p className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
-            <span className="tabular-nums">{formatRange(ed.start, ed.end)}</span>
+            <span className="tabular-nums">{formatRange(locale, ed.start, ed.end)}</span>
             {ed.rncp && (
               <>
                 <span aria-hidden="true">·</span>
@@ -150,15 +155,15 @@ export function EducationTimeline({ items }: { items: Education[] }) {
                   className="link"
                 >
                   {ed.rncp.code}
-                  <span className="sr-only"> (fiche France Compétences, nouvel onglet)</span>
+                  <span className="sr-only"> {dict.rncpLink}</span>
                 </a>
                 <Badge variant="secondary">
-                  Niveau {ed.rncp.level} · {LEVEL_LABEL[ed.rncp.level] ?? ''}
+                  {dict.level(ed.rncp.level, dict.levels[ed.rncp.level] ?? '')}
                 </Badge>
               </>
             )}
           </p>
-          {ed.description && <p className="mt-2 text-muted-foreground">{ed.description}</p>}
+          {ed.description && <p className="mt-2 text-muted-foreground">{t(ed.description, locale)}</p>}
         </>
       )}
     />

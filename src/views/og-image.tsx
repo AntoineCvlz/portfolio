@@ -1,18 +1,22 @@
 import { ImageResponse } from 'next/og';
 
 import { profile } from '@/data/profile';
-import { skills } from '@/data/skills';
+import { techSkills } from '@/data/skills';
+import { t, type Locale } from '@/i18n/config';
 import { SITE_URL } from '@/lib/site';
 
-/** Aperçu affiché lors d'un partage (LinkedIn, Slack…), généré au build. */
-export const alt = `${profile.name} — ${profile.role}`;
-export const size = { width: 1200, height: 630 };
-export const contentType = 'image/png';
+/** Aperçu affiché lors d'un partage (LinkedIn, Slack…), généré au build pour chaque langue. */
+export const ogSize = { width: 1200, height: 630 };
 
-export default function OpengraphImage() {
-  const stack = skills
-    .filter((group) => group.label !== 'Langues')
-    .flatMap((group) => group.items)
+export function ogAlt(locale: Locale) {
+  return `${profile.name} — ${t(profile.role, locale)}`;
+}
+
+export function renderOgImage(locale: Locale) {
+  // Les 6 premières technos tiennent sur une ligne.
+  const stack = techSkills
+    .flatMap((group) => group.items.map((item) => t(item, locale)))
+    .slice(0, 6)
     .join('  ·  ');
 
   return new ImageResponse(
@@ -36,7 +40,7 @@ export default function OpengraphImage() {
 
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           <div style={{ fontSize: 84, fontWeight: 600, letterSpacing: '-0.03em' }}>{profile.name}</div>
-          <div style={{ marginTop: 12, fontSize: 40, color: '#5f5f68' }}>{profile.role}</div>
+          <div style={{ marginTop: 12, fontSize: 40, color: '#5f5f68' }}>{t(profile.role, locale)}</div>
         </div>
 
         <div
@@ -52,6 +56,6 @@ export default function OpengraphImage() {
         </div>
       </div>
     ),
-    size,
+    ogSize,
   );
 }

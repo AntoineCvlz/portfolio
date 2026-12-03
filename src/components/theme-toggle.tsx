@@ -4,7 +4,7 @@ import { Moon, Sun } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 
-export function ThemeToggle() {
+export function ThemeToggle({ label }: { label: string }) {
   function toggle() {
     const root = document.documentElement;
     const dark = !root.classList.contains('dark');
@@ -22,7 +22,7 @@ export function ThemeToggle() {
       variant="ghost"
       size="icon"
       className="-mr-2 ml-1"
-      aria-label="Basculer le thème clair / sombre"
+      aria-label={label}
       onClick={toggle}
     >
       {/* Affichage piloté en CSS pour éviter tout décalage d'hydratation. */}
