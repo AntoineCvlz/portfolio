@@ -1,0 +1,49 @@
+# Antoine Cuvilliez
+
+> Développeur web — Douai, Hauts-de-France. Je développe des applications web qui simplifient le quotidien des équipes qui les utilisent, du front en React.js au back-end en Laravel.
+
+Contact : antoine.cuvilliez@outlook.fr.
+
+## Compétences
+
+- Frontend : React.js, Next.js, TypeScript, Tailwind CSS
+- Backend : Laravel, PHP, API REST, NestJS, Kafka, Python, Django Ninja
+- Bases de données : PostgreSQL, MySQL
+- DevOps et infrastructure : Docker, Kubernetes, GitHub Actions, Grafana
+- Langues : Anglais (B2), Espagnol (B1)
+
+## Expériences
+
+- Développeur web (CDI), COMLINK, Carvin : Oct. 2026 – Aujourd’hui
+- Développeur web (Alternance), COMLINK, Carvin : Août 2023 – Oct. 2026
+- Développeur d’applications web (Stage), Groupe Bils-Deroo, Sin-le-Noble : Janv. 2023
+- Développeur web (Stage), SET, Cambrai : Juin 2022
+- Responsable web (Stage), OSKAB, Wasquehal : Juin 2019
+
+## Formation
+
+- Manager en architecture et applications logicielles des systèmes d’information, CESI (RNCP38778, Niveau 7 · Bac +5) : Oct. 2024 – Oct. 2026
+- Concepteur développeur d’applications (Bachelor), CESI (RNCP31678, Niveau 6 · Bac +3) : Août 2023 – Oct. 2024
+- BTS Services informatiques aux organisations, option B « Solutions logicielles et applications métiers » (SLAM), Ensemble Saint Luc (RNCP35340, Niveau 5 · Bac +2) : Sept. 2021 – Juin 2023
+- Baccalauréat général, Lycée Arthur Rimbaud : Sept. 2018 – Juil. 2021
+
+Certifications : MOOC ANSSI, Atelier RGPD, Certification Voltaire, PIX, Cambridge English Certificate.
+
+## Projets
+
+- [Lest](https://antoine-cuvilliez.fr/projets/lest) — Projet personnel : Application de suivi de prise de masse, de musculation et de sport, utilisable d’une main entre deux séries, même sans réseau. Technos : Next.js, TypeScript, Django Ninja, Python, PWA, Docker.
+- [Collector.shop](https://antoine-cuvilliez.fr/projets/collector-shop) — Projet d’école, CESI (MAALSI) : Plateforme de vente d’objets de collection entre particuliers : API Laravel, front React et pipeline CI/CD complète. Technos : Laravel, PHP, React.js, TypeScript, Tailwind CSS, PostgreSQL, Docker, GitHub Actions.
+- [GoodFood](https://antoine-cuvilliez.fr/projets/goodfood) — Projet d’école, CESI (MAALSI), en équipe : Plateforme de commande et de livraison de repas en microservices : services NestJS reliés par Kafka, déployés sur Kubernetes. Technos : NestJS, TypeScript, Kafka, PostgreSQL, Kubernetes, Docker, Next.js, React Native.
+- [(RE)Sources Relationnelles](https://antoine-cuvilliez.fr/projets/ressources-relationnelles) — Projet d’école, CESI (CDA), en équipe : Plateforme de partage de ressources pour améliorer les relations, issue d’un appel à projet de l’État : API Laravel, site web et application mobile. Technos : Laravel, PHP, MySQL, React.js, React Native.
+- [Sporya](https://antoine-cuvilliez.fr/projets/sporya) — Projet personnel : Plateforme d’analyse et de suivi des performances sportives, construite comme un produit complet : architecture documentée, CI/CD et observabilité. Technos : Java, Spring Boot, React.js, TypeScript, PostgreSQL, Docker, GitHub Actions, Grafana.
+- [Tennis Atlas](https://antoine-cuvilliez.fr/projets/tennis-atlas) — Projet personnel : Plateforme d’exploration du tennis mondial : API Phoenix (Elixir) et front SvelteKit. Technos : SvelteKit, Svelte, TypeScript, Elixir, Phoenix, PostgreSQL, Docker.
+- [Petit Pont](https://antoine-cuvilliez.fr/projets/petit-pont) — Projet personnel : Jeu web multijoueur de collection de cartes de football : boosters, albums, marché et échanges entre joueurs. Technos : Next.js, TypeScript, Supabase, PostgreSQL, Tailwind CSS.
+
+## Liens / Links
+
+- [Parcours](https://antoine-cuvilliez.fr/parcours)
+- [À propos](https://antoine-cuvilliez.fr/a-propos)
+- [English version](https://antoine-cuvilliez.fr/en)
+- [JSON Resume](https://antoine-cuvilliez.fr/resume.json)
+- [LinkedIn](https://www.linkedin.com/in/antoine-cuvilliez/)
+- [GitHub](https://github.com/AntoineCvlz)

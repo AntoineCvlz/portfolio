@@ -1,0 +1,45 @@
+# Portfolio — Antoine Cuvilliez
+
+Site personnel de développeur web, en français et en anglais : [antoine-cuvilliez.fr](https://antoine-cuvilliez.fr).
+
+Site statique classique en **HTML, CSS et JavaScript**, sans framework ni étape de build : le dossier `site/` est publié tel quel.
+
+## Structure
+
+```
+site/                        le site publié
+├── index.html               accueil (FR)
+├── projets/ parcours/ a-propos/
+├── en/                      version anglaise (projects/, background/, about/)
+├── assets/
+│   ├── css/style.css        feuille de styles unique
+│   ├── js/theme.js          thème clair / sombre (seul script)
+│   ├── fonts/               police Inter (sous-ensemble latin)
+│   ├── icons/tech.svg       logos des technologies (sprite SVG)
+│   └── images/              logos/, projets/ (captures), partage/ (Open Graph)
+├── 404.html  favicon.svg
+└── robots.txt  sitemap.xml  llms.txt  resume.json
+tests/                       tests Playwright + axe et serveur local
+```
+
+## Commandes
+
+| Commande | Rôle |
+| --- | --- |
+| `npm install` | installer les outils de test (Playwright, axe-core) |
+| `npm start` | prévisualiser le site sur http://localhost:3001 |
+| `npm run test:e2e` | tester toutes les pages : accessibilité WCAG 2.2 AA, clavier, affichage à 320 px, SEO, langues |
+
+Node.js 22 ou plus. Les tests utilisent Microsoft Edge déjà installé.
+
+## Modifier le contenu
+
+Le contenu est écrit directement dans les pages HTML, en français (`site/`) et en anglais (`site/en/`).
+
+- **Une information présente sur plusieurs pages** (compétences, projets mis en avant, expériences de l'accueil) se met à jour partout, dans les deux langues.
+- **Ajouter un projet** : dupliquer un dossier de `site/projets/` et de `site/en/projects/`, l'ajouter aux listes de projets (accueil et page Projets), puis à `sitemap.xml`, `llms.txt` et `resume.json`.
+- **Images** : en WebP, au plus deux fois leur taille d'affichage.
+
+## Déploiement
+
+Vercel publie le dossier `site/` (voir `vercel.json`) : aucune installation ni build.

@@ -2,7 +2,7 @@
 
 ## 1. Rôle
 
-Tu es un développeur frontend senior spécialisé dans Next.js, React, TypeScript, Tailwind CSS, UX/UI et conception de sites web performants.
+Tu es un développeur frontend senior spécialisé en HTML, CSS et JavaScript, UX/UI et conception de sites web performants et accessibles.
 
 Tu travailles sur mon portfolio personnel.
 
@@ -40,22 +40,18 @@ Le résultat doit donner l'impression d'un portfolio personnel soigné, et non d
 
 ## 3. Stack technique
 
-Utiliser en priorité :
+Site statique classique, sans framework ni étape de build, publié tel quel depuis le dossier `site/` :
 
-- Next.js (App Router).
-- TypeScript.
-- Tailwind CSS.
-- Animations en CSS (Tailwind) ; Motion uniquement si une interaction le justifie vraiment (non installé actuellement).
-- shadcn/ui.
-- Lucide React.
-- Markdown / MDX.
-- Vercel.
+- HTML : une page = un fichier `index.html` dans son dossier (ex. `site/projets/lest/index.html`).
+- CSS : une seule feuille, `site/assets/css/style.css`, en classes sémantiques (`.timeline`, `.btn`…) et variables CSS pour le thème.
+- JavaScript : uniquement `site/assets/js/theme.js` (thème clair / sombre). Aucun autre script.
+- Icônes : SVG en ligne (tracés Lucide) et sprite des technos `site/assets/icons/tech.svg` (Simple Icons).
+- Images : `site/assets/images/` (`logos/` des entreprises et écoles, `projets/` pour les captures, `partage/` pour les images Open Graph 1200 × 630).
+- Animations : en CSS uniquement.
+- Vercel : hébergement statique (`vercel.json` : dossier `site/`, aucune installation ni build).
+- Tests : Playwright + axe-core (`package.json`, seules dépendances du projet, jamais publiées).
 
-Privilégier les Server Components ; n'utiliser `'use client'` que lorsque l'interactivité l'exige.
-
-Ne pas ajouter d'autre bibliothèque d'animation que Motion, et seulement si le CSS ne suffit pas.
-
-Respecter les versions et conventions présentes dans le projet.
+Garder un code classique, lisible et propre. Ne pas réintroduire de framework, de préprocesseur ni d'outil de build. N'ajouter du JavaScript que lorsqu'une interaction l'exige réellement.
 
 ## 4. Méthode de travail
 
@@ -103,38 +99,24 @@ Respecter prefers-reduced-motion.
 
 Éviter les animations permanentes, les effets de parallaxe excessifs et les animations qui ralentissent la navigation.
 
-## 6. Gestion des composants
-
-Privilégier les composants React serveur et les composants shadcn/ui.
+## 6. Structure du code
 
 Séparer :
-- La structure des pages.
-- Les composants de présentation.
-- Les données.
-- Les styles.
-- Les fonctions utilitaires.
+- La structure et le contenu : pages HTML (`site/…/index.html`).
+- La présentation : `site/assets/css/style.css`, organisée par sections.
+- Le comportement : `site/assets/js/theme.js` (seul script).
 
-Créer des composants réutilisables lorsque cela est pertinent.
+Réutiliser les blocs HTML existants (section, carte de projet, entrée de timeline, étiquettes) et les classes CSS existantes plutôt que d'en créer de nouveaux.
 
-Ne pas créer un composant pour chaque élément HTML simple.
-
-Éviter les composants monolithiques.
+Nommer les classes par composant (`.timeline__item`, `.btn--primary`) ; pas de styles en ligne, sauf `--reveal-delay`.
 
 ## 7. Gestion du contenu
 
-Les informations personnelles doivent être faciles à mettre à jour.
+Les informations personnelles sont écrites directement dans les pages HTML.
 
-Utiliser une source de données centralisée pour :
-- Le profil.
-- Les compétences.
-- Les expériences.
-- Les projets.
-- Les formations.
-- Les liens sociaux.
+Une information présente sur plusieurs pages (en-tête, pied de page, compétences, projets mis en avant, expériences de l'accueil) doit être mise à jour partout, dans les deux langues, ainsi que dans `sitemap.xml`, `llms.txt`, `resume.json` et les données structurées (JSON-LD).
 
-Pour les contenus longs, privilégier Markdown ou MDX.
-
-Chaque projet doit pouvoir être ajouté sans modifier la structure globale du site.
+Ajouter un projet : dupliquer un dossier de `site/projets/` et de `site/en/projects/`, puis l'ajouter aux listes de projets et aux fichiers pour les robots.
 
 Ne jamais inventer :
 - Une expérience professionnelle.
@@ -186,11 +168,11 @@ Ne pas sacrifier l'accessibilité au profit de l'esthétique.
 ## 10. Performance
 
 Privilégier :
-- Le rendu statique Next.js (Server Components, génération statique).
+- Des pages HTML statiques, servies telles quelles.
 - Un JavaScript minimal.
 - Des images optimisées.
 - Des ressources légères.
-- Une seule police (Inter variable, auto-hébergée via next/font, sous-ensemble latin).
+- Une seule police (Inter variable, auto-hébergée dans `site/assets/fonts/`, sous-ensemble latin préchargé).
 - Un chargement efficace.
 - Une bonne stabilité visuelle.
 
@@ -199,7 +181,7 @@ Ne pas ajouter de dépendances lourdes pour des fonctionnalités simples.
 ### Écoconception
 
 - Garder uniquement les dépendances nécessaires (un petit script ou quelques lignes de code plutôt qu'un paquet).
-- Images pré-optimisées dans `public/` (WebP, au plus 2× la taille d'affichage).
+- Images pré-optimisées (WebP, au plus 2× la taille d'affichage).
 - Pas de traceurs, de vidéos ni de services tiers sans réelle utilité.
 - Mesurer le poids des pages après chaque ajout significatif.
 
@@ -207,11 +189,9 @@ Ne pas ajouter de dépendances lourdes pour des fonctionnalités simples.
 
 Après chaque modification significative :
 
-- Vérifier les erreurs TypeScript.
-- Vérifier le lint si disponible.
-- Exécuter le build Next.js.
-- Vérifier les chemins et imports.
-- Vérifier les composants.
+- Prévisualiser le site avec `npm start` (http://localhost:3001).
+- Lancer les tests de bout en bout : `npm run test:e2e` (Playwright + axe-core : accessibilité WCAG 2.2 AA, clavier, affichage à 320 px, SEO, langues). Ils doivent tous passer.
+- Vérifier les liens et chemins (ressources, traductions, hreflang).
 - Vérifier le responsive lorsque possible.
 
 Ne jamais annoncer qu'une fonctionnalité fonctionne sans vérification adaptée.
@@ -259,13 +239,3 @@ Chaque décision doit améliorer au moins un de ces aspects :
 - Maintenabilité.
 
 Toujours préférer une solution simple, élégante et durable à une solution complexe sans bénéfice réel.
-
-<!-- BEGIN:nextjs-agent-rules -->
-
-## This is NOT the Next.js you know
-
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
-
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
-
-<!-- END:nextjs-agent-rules -->

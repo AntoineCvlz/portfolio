@@ -64,26 +64,26 @@ Prévoir un thème clair et un thème sombre si cela reste cohérent avec le des
 
 ## 3. Stack technique
 
-### Technologies principales
+### Technologies
 
-- Next.js (App Router) : framework React, routing, SEO, rendu optimisé.
-- TypeScript : typage strict et maintenabilité.
-- Tailwind CSS : design system, styles et responsive design.
-- Animations en CSS (Tailwind) ; Motion (anciennement Framer Motion) uniquement si une interaction le justifie (non installé actuellement).
-- shadcn/ui : composants UI personnalisables.
-- Lucide React : bibliothèque d'icônes.
-- Markdown / MDX : contenu éditorial.
-- Vercel : hébergement et déploiement.
+Site statique classique, sans framework ni étape de build, publié tel quel depuis le dossier `site/` :
+
+- HTML : une page = un fichier `index.html` dans son dossier (ex. `site/projets/lest/index.html`).
+- CSS : une seule feuille, `site/assets/css/style.css`, en classes sémantiques (`.timeline`, `.btn`…) et variables CSS pour le thème.
+- JavaScript : uniquement `site/assets/js/theme.js` (thème clair / sombre). Aucun autre script.
+- Icônes : SVG en ligne (tracés Lucide) et sprite des technos `site/assets/icons/tech.svg` (Simple Icons).
+- Images : `site/assets/images/` (`logos/` des entreprises et écoles, `projets/` pour les captures, `partage/` pour les images Open Graph 1200 × 630).
+- Animations : en CSS uniquement.
+- Vercel : hébergement statique (`vercel.json` : dossier `site/`, aucune installation ni build).
+- Tests : Playwright + axe-core (`package.json`, seules dépendances du projet, jamais publiées).
 
 ### Principes techniques
 
-Générer les pages en statique autant que possible.
+Garder un code classique, lisible et propre : HTML sémantique indenté, CSS organisé par sections.
 
-Privilégier les Server Components ; réserver `'use client'` aux composants interactifs ou animés.
+N'ajouter du JavaScript que lorsqu'une interaction l'exige réellement ; le contenu doit rester visible sans JavaScript.
 
-Utiliser les composants interactifs uniquement lorsque cela apporte une réelle valeur.
-
-Privilégier les fonctionnalités natives de Next.js avant d'ajouter des bibliothèques externes.
+Ne pas réintroduire de framework, de préprocesseur ni d'outil de build.
 
 ## 4. Architecture du site
 
@@ -168,15 +168,14 @@ Prévoir une page de détail pour les projets qui le nécessitent.
 
 ## 5. Organisation du contenu
 
-Les informations personnelles doivent être séparées du code de présentation.
+Le contenu est écrit directement dans les pages HTML ; la présentation reste séparée dans `site/assets/css/style.css`.
 
-Privilégier :
-- Des fichiers de configuration TypeScript.
-- Des fichiers Markdown ou MDX pour les contenus longs.
-- Des composants réutilisables.
-- Des fichiers MDX dans `content/` lus au build lorsque pertinent.
+Pour garder le site cohérent :
+- Réutiliser les blocs HTML existants (entrée de timeline, carte de projet, section) plutôt que d'en inventer de nouveaux.
+- Une information présente sur plusieurs pages (en-tête, pied de page, compétences, projets mis en avant, expériences de l'accueil) doit être mise à jour partout, dans les deux langues.
+- Penser aux fichiers pour les robots : `sitemap.xml`, `llms.txt`, `resume.json` et les données structurées (JSON-LD) des pages.
 
-L'ajout d'un projet, d'une expérience ou d'une compétence doit être simple et ne pas nécessiter de modifier plusieurs composants.
+Ajouter un projet : dupliquer un dossier de `site/projets/` et de `site/en/projects/`, puis l'ajouter aux listes de projets, au sitemap, à `llms.txt` et à `resume.json`.
 
 Ne jamais inventer d'informations personnelles.
 
@@ -184,10 +183,9 @@ Utiliser des placeholders clairement identifiés lorsque des données manquent.
 
 ### Langues (français / anglais)
 
-- Le français est servi à la racine (/), l'anglais sous /en, avec des URL traduites (src/i18n/config.ts).
-- Textes de l'interface : src/i18n/dictionary.ts.
-- Données (src/data) : un texte traduisible s'écrit { fr: '…', en: '…' } ; dates au format AAAA-MM.
-- Contenus MDX : version anglaise facultative dans content/projects/en/ et content/pages/en/ (même nom de fichier ; titre, description, cadre, rôle et texte uniquement).
+- Le français est servi à la racine (`site/`), l'anglais sous `site/en/`, avec des URL traduites (`/projets` ↔ `/en/projects`, `/parcours` ↔ `/en/background`, `/a-propos` ↔ `/en/about`).
+- Chaque page déclare sa traduction (`hreflang`) ; le lien FR / EN de l'en-tête mène à la page équivalente.
+- Les intitulés officiels sans traduction officielle (titres RNCP, diplômes) restent en français, avec `lang="fr"` sur la version anglaise.
 - Toute nouvelle information doit être ajoutée dans les deux langues.
 
 ## 6. SEO
@@ -209,11 +207,11 @@ Prévoir :
 ## 7. Performance
 
 Privilégier :
-- Le HTML généré statiquement par Next.js.
+- Des pages HTML statiques, servies telles quelles.
 - Le minimum de JavaScript côté client.
 - Les images optimisées.
 - Le chargement différé des ressources pertinentes.
-- Une seule police (Inter variable, auto-hébergée via next/font, sous-ensemble latin).
+- Une seule police (Inter variable, auto-hébergée dans `site/assets/fonts/`, sous-ensemble latin préchargé).
 - Les animations légères.
 - Une bonne stabilité visuelle.
 
@@ -222,7 +220,7 @@ Privilégier :
 ### Écoconception
 
 - Garder uniquement les dépendances nécessaires (un petit script ou quelques lignes de code plutôt qu'un paquet).
-- Images pré-optimisées dans `public/` (WebP, au plus 2× la taille d'affichage).
+- Images pré-optimisées (WebP, au plus 2× la taille d'affichage).
 - Pas de traceurs, de vidéos ni de services tiers sans réelle utilité.
 - Mesurer le poids des pages après chaque ajout significatif.
 
@@ -256,15 +254,13 @@ Le site doit être parfaitement utilisable sur :
 
 - Toujours analyser le projet avant modification.
 - Respecter les conventions existantes.
-- Utiliser TypeScript proprement.
-- Privilégier les Server Components et les composants shadcn/ui.
-- Éviter la duplication de code.
+- Écrire un HTML sémantique, indenté et lisible ; réutiliser les classes CSS existantes.
+- Garder une seule feuille de styles, organisée par sections, sans styles en ligne (sauf `--reveal-delay`).
 - Ne pas multiplier les dépendances.
 - Ne pas ajouter de fonctionnalités inutiles.
 - Conserver une architecture simple.
 - Ne pas casser les fonctionnalités existantes.
-- Vérifier les builds après les modifications.
-- Lancer les tests de bout en bout (`npm run test:e2e`, Playwright + axe-core) : accessibilité WCAG 2.2 AA en thèmes clair et sombre, clavier, affichage à 320 px, SEO et langues, sur toutes les pages. Ils doivent tous passer.
+- Prévisualiser avec `npm start` (serveur local, http://localhost:3001) et lancer les tests de bout en bout (`npm run test:e2e`, Playwright + axe-core) : accessibilité WCAG 2.2 AA en thèmes clair et sombre, clavier, affichage à 320 px, SEO et langues, sur toutes les pages. Ils doivent tous passer.
 
 ## 11. Résultat attendu
 

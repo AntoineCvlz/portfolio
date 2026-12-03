@@ -1,7 +1,0 @@
-import { projectsMetadata, ProjectsView } from '@/views/projects';
-
-export const metadata = projectsMetadata('fr');
-
-export default function Page() {
-  return <ProjectsView locale="fr" />;
-}

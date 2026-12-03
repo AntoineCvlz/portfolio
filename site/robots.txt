@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://antoine-cuvilliez.fr/sitemap.xml

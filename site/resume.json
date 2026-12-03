@@ -1,0 +1,280 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
+  "basics": {
+    "name": "Antoine Cuvilliez",
+    "label": "Développeur web",
+    "email": "antoine.cuvilliez@outlook.fr",
+    "url": "https://antoine-cuvilliez.fr",
+    "summary": "Je développe des applications web qui simplifient le quotidien des équipes qui les utilisent, du front en React.js au back-end en Laravel.",
+    "location": {
+      "city": "Douai",
+      "region": "Hauts-de-France",
+      "countryCode": "FR"
+    },
+    "profiles": [
+      {
+        "network": "LinkedIn",
+        "url": "https://www.linkedin.com/in/antoine-cuvilliez/",
+        "username": "antoine-cuvilliez"
+      },
+      {
+        "network": "GitHub",
+        "url": "https://github.com/AntoineCvlz",
+        "username": "AntoineCvlz"
+      }
+    ]
+  },
+  "work": [
+    {
+      "name": "COMLINK",
+      "position": "Développeur web (CDI)",
+      "location": "Carvin",
+      "startDate": "2026-10"
+    },
+    {
+      "name": "COMLINK",
+      "position": "Développeur web (Alternance)",
+      "location": "Carvin",
+      "startDate": "2023-08",
+      "endDate": "2026-10"
+    },
+    {
+      "name": "Groupe Bils-Deroo",
+      "position": "Développeur d’applications web (Stage)",
+      "location": "Sin-le-Noble",
+      "startDate": "2023-01",
+      "endDate": "2023-01"
+    },
+    {
+      "name": "SET",
+      "position": "Développeur web (Stage)",
+      "location": "Cambrai",
+      "startDate": "2022-06",
+      "endDate": "2022-06"
+    },
+    {
+      "name": "OSKAB",
+      "position": "Responsable web (Stage)",
+      "location": "Wasquehal",
+      "startDate": "2019-06",
+      "endDate": "2019-06",
+      "summary": "Stage facultatif pour comprendre le fonctionnement de la partie web de l’entreprise."
+    }
+  ],
+  "education": [
+    {
+      "institution": "CESI",
+      "studyType": "RNCP RNCP38778 · Niveau 7 · Bac +5",
+      "area": "Manager en architecture et applications logicielles des systèmes d’information",
+      "startDate": "2024-10",
+      "endDate": "2026-10"
+    },
+    {
+      "institution": "CESI",
+      "studyType": "RNCP RNCP31678 · Niveau 6 · Bac +3",
+      "area": "Concepteur développeur d’applications (Bachelor)",
+      "startDate": "2023-08",
+      "endDate": "2024-10"
+    },
+    {
+      "institution": "Ensemble Saint Luc",
+      "studyType": "RNCP RNCP35340 · Niveau 5 · Bac +2",
+      "area": "BTS Services informatiques aux organisations, option B « Solutions logicielles et applications métiers » (SLAM)",
+      "startDate": "2021-09",
+      "endDate": "2023-06"
+    },
+    {
+      "institution": "Lycée Arthur Rimbaud",
+      "area": "Baccalauréat général",
+      "startDate": "2018-09",
+      "endDate": "2021-07",
+      "courses": [
+        "Spécialités Mathématiques et Physique-chimie (Numérique et sciences informatiques en première). Option Mathématiques expertes, section européenne anglais."
+      ]
+    }
+  ],
+  "certificates": [
+    {
+      "name": "MOOC ANSSI"
+    },
+    {
+      "name": "Atelier RGPD"
+    },
+    {
+      "name": "Certification Voltaire"
+    },
+    {
+      "name": "PIX"
+    },
+    {
+      "name": "Cambridge English Certificate"
+    }
+  ],
+  "skills": [
+    {
+      "name": "Frontend",
+      "keywords": [
+        "React.js",
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS"
+      ]
+    },
+    {
+      "name": "Backend",
+      "keywords": [
+        "Laravel",
+        "PHP",
+        "API REST",
+        "NestJS",
+        "Kafka",
+        "Python",
+        "Django Ninja"
+      ]
+    },
+    {
+      "name": "Bases de données",
+      "keywords": [
+        "PostgreSQL",
+        "MySQL"
+      ]
+    },
+    {
+      "name": "DevOps et infrastructure",
+      "keywords": [
+        "Docker",
+        "Kubernetes",
+        "GitHub Actions",
+        "Grafana"
+      ]
+    }
+  ],
+  "languages": [
+    {
+      "language": "Anglais",
+      "fluency": "B2"
+    },
+    {
+      "language": "Espagnol",
+      "fluency": "B1"
+    }
+  ],
+  "projects": [
+    {
+      "name": "Lest",
+      "description": "Application de suivi de prise de masse, de musculation et de sport, utilisable d’une main entre deux séries, même sans réseau.",
+      "url": "https://antoine-cuvilliez.fr/projets/lest",
+      "keywords": [
+        "Next.js",
+        "TypeScript",
+        "Django Ninja",
+        "Python",
+        "PWA",
+        "Docker"
+      ],
+      "type": "Projet personnel"
+    },
+    {
+      "name": "Collector.shop",
+      "description": "Plateforme de vente d’objets de collection entre particuliers : API Laravel, front React et pipeline CI/CD complète.",
+      "url": "https://antoine-cuvilliez.fr/projets/collector-shop",
+      "keywords": [
+        "Laravel",
+        "PHP",
+        "React.js",
+        "TypeScript",
+        "Tailwind CSS",
+        "PostgreSQL",
+        "Docker",
+        "GitHub Actions"
+      ],
+      "type": "Projet d’école, CESI (MAALSI)"
+    },
+    {
+      "name": "GoodFood",
+      "description": "Plateforme de commande et de livraison de repas en microservices : services NestJS reliés par Kafka, déployés sur Kubernetes.",
+      "url": "https://antoine-cuvilliez.fr/projets/goodfood",
+      "keywords": [
+        "NestJS",
+        "TypeScript",
+        "Kafka",
+        "PostgreSQL",
+        "Kubernetes",
+        "Docker",
+        "Next.js",
+        "React Native"
+      ],
+      "roles": [
+        "Back-end et déploiement"
+      ],
+      "type": "Projet d’école, CESI (MAALSI), en équipe"
+    },
+    {
+      "name": "(RE)Sources Relationnelles",
+      "description": "Plateforme de partage de ressources pour améliorer les relations, issue d’un appel à projet de l’État : API Laravel, site web et application mobile.",
+      "url": "https://antoine-cuvilliez.fr/projets/ressources-relationnelles",
+      "keywords": [
+        "Laravel",
+        "PHP",
+        "MySQL",
+        "React.js",
+        "React Native"
+      ],
+      "roles": [
+        "Développeur back-end (API)"
+      ],
+      "type": "Projet d’école, CESI (CDA), en équipe"
+    },
+    {
+      "name": "Sporya",
+      "description": "Plateforme d’analyse et de suivi des performances sportives, construite comme un produit complet : architecture documentée, CI/CD et observabilité.",
+      "url": "https://antoine-cuvilliez.fr/projets/sporya",
+      "keywords": [
+        "Java",
+        "Spring Boot",
+        "React.js",
+        "TypeScript",
+        "PostgreSQL",
+        "Docker",
+        "GitHub Actions",
+        "Grafana"
+      ],
+      "roles": [
+        "Développement en solo"
+      ],
+      "type": "Projet personnel"
+    },
+    {
+      "name": "Tennis Atlas",
+      "description": "Plateforme d’exploration du tennis mondial : API Phoenix (Elixir) et front SvelteKit.",
+      "url": "https://antoine-cuvilliez.fr/projets/tennis-atlas",
+      "keywords": [
+        "SvelteKit",
+        "Svelte",
+        "TypeScript",
+        "Elixir",
+        "Phoenix",
+        "PostgreSQL",
+        "Docker"
+      ],
+      "type": "Projet personnel"
+    },
+    {
+      "name": "Petit Pont",
+      "description": "Jeu web multijoueur de collection de cartes de football : boosters, albums, marché et échanges entre joueurs.",
+      "url": "https://antoine-cuvilliez.fr/projets/petit-pont",
+      "keywords": [
+        "Next.js",
+        "TypeScript",
+        "Supabase",
+        "PostgreSQL",
+        "Tailwind CSS"
+      ],
+      "type": "Projet personnel"
+    }
+  ],
+  "meta": {
+    "canonical": "https://antoine-cuvilliez.fr/resume.json",
+    "lastModified": "2026-12-03T11:12:57.906Z"
+  }
+}
