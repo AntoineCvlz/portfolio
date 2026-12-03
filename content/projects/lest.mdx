@@ -1,0 +1,38 @@
+---
+title: 'Lest'
+description: 'Application de suivi de prise de masse, de musculation et de sport, utilisable d’une main entre deux séries, même sans réseau.'
+year: 2026
+stack: ['Next.js', 'TypeScript', 'Django Ninja', 'Python', 'PWA', 'Docker']
+repo: 'https://github.com/AntoineCvlz/lest'
+featured: true
+order: 1
+---
+
+{/* TODO : préciser le contexte (projet personnel ?) et, si possible, un lien de démo. */}
+
+## Problématique
+
+En salle, on note ses séances d’une main, entre deux séries, souvent sans réseau. Lest réunit au même endroit l’entraînement, le suivi du corps et la nutrition, pour suivre une prise de masse sans jongler entre plusieurs applications.
+
+## Solution
+
+Une application web installable (PWA) avec un front Next.js et une API Django Ninja, le tout lancé via Docker. Elle fonctionne hors ligne : les saisies faites sans réseau s’affichent tout de suite, restent sur l’appareil et sont envoyées dans l’ordre au retour du réseau.
+
+<div className="not-prose my-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+  <img src="/projects/lest/bilan.webp" width="360" height="733" loading="lazy" className="h-auto w-full rounded-lg border" alt="Bilan : moyenne de poids sur 7 jours, rythme par rapport à l’objectif de prise de masse, activité des 8 dernières semaines" />
+  <img src="/projects/lest/statistiques.webp" width="360" height="733" loading="lazy" className="h-auto w-full rounded-lg border" alt="Statistiques sur 3 mois : séances, durée, volume, séries, records, semaines d’affilée" />
+  <img src="/projects/lest/repas.webp" width="360" height="733" loading="lazy" className="h-auto w-full rounded-lg border" alt="Journal des repas du jour : calories et macros par rapport aux objectifs, eau bue" />
+  <img src="/projects/lest/corps.webp" width="360" height="733" loading="lazy" className="h-auto w-full rounded-lg border" alt="Tendance du poids sur 30 jours : pesées en points et moyenne sur 7 jours" />
+</div>
+
+## Fonctionnalités
+
+- **Séance** : séries en tableau avec la séance précédente en référence, saisie en un appui, types de série, RPE, supersets, minuteur de repos, calculateur de disques.
+- **Routines et programmes** : séances types, programmes prêts à l’emploi, mise à jour d’une routine depuis une séance faite.
+- **Exercices** : catalogue de 701 exercices illustrés, exercices perso, records (charge, 1RM estimé, volume, répétitions, durée, distance).
+- **Autres sports** : course, vélo, natation… en exercices de durée et de distance.
+- **Corps** : pesées avec moyenne mobile sur 7 jours, mensurations, photos de progression.
+- **Nutrition** : journal des repas et de l’eau, table Ciqual (Anses), scan de code-barres via Open Food Facts, objectifs caloriques et macros calculés.
+- **Bilan et statistiques** : poids et rythme par rapport à l’objectif, activité, volume par muscle ; chaque graphique a son résumé et son tableau.
+- **Comptes sécurisés** : code par e-mail, double authentification, passkeys.
+- **Données de l’utilisateur** : export JSON complet, archive des photos, suppression du compte (RGPD).

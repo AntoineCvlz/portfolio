@@ -1,0 +1,33 @@
+---
+title: 'Sporya'
+description: 'Plateforme d’analyse et de suivi des performances sportives, construite comme un produit complet : architecture documentée, CI/CD et observabilité.'
+year: 2026
+role: 'Projet personnel, en solo'
+stack: ['Java', 'Spring Boot', 'React.js', 'TypeScript', 'PostgreSQL', 'Docker', 'GitHub Actions', 'Grafana']
+repo: 'https://github.com/AntoineCvlz/sporya'
+featured: true
+order: 3
+---
+
+> Projet en cours : le socle (infrastructure, CI/CD, observabilité) est en place, les modules métier arrivent un par un.
+
+## Contexte
+
+Projet portfolio personnel, développé en solo, avec l’objectif de rester réalisable par une seule personne à chaque étape. Chaque décision technique importante est documentée dans un ADR et justifiée par un besoin réel du produit.
+
+## Problématique
+
+Donner aux clubs, entraîneurs, analystes et joueurs un outil pour gérer clubs, équipes et compétitions, suivre des matchs, y compris en direct, et analyser des statistiques individuelles et collectives. Le football sert de premier sport, et la plateforme est conçue pour devenir multi-sport.
+
+## Solution
+
+- **Monolithe modulaire** : un seul déployable Spring Boot, un package Java par contexte métier, construit un module à la fois (Auth, puis Club, puis Match…).
+- **Front** : React et TypeScript.
+- **Données** : PostgreSQL, avec un schéma par module.
+- **Temps réel** : WebSocket pour le suivi des matchs en direct.
+- **Infrastructure** : Docker Compose en local comme sur un VPS, Traefik pour le TLS en production, GitHub Actions pour la CI/CD.
+- **Observabilité** : logs structurés, OpenTelemetry, Prometheus et Grafana.
+
+## Démarche
+
+L’architecture a évolué avec le projet. Par exemple, Kafka a été abandonné au profit d’événements Spring internes, plus adaptés à un monolithe modulaire. Ces choix sont tracés dans les ADR du dépôt.
