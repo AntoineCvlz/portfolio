@@ -71,7 +71,7 @@ export default async function HomePage() {
         <SocialLinks className="mt-8" />
       </Reveal>
 
-      <Section title="Spécialités" id="specialites" index={1}>
+      <Section title="Compétences" id="competences" href="/parcours#competences" linkLabel="Toutes les compétences" index={1}>
         <ul className="flex flex-wrap gap-x-4 gap-y-2">
           {highlights.map((item, i) => (
             <li key={`${item}-${i}`}>
