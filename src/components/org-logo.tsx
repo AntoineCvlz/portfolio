@@ -1,6 +1,6 @@
 import Image from 'next/image';
 
-import type { Logo } from '@/data/profile';
+import type { Logo } from '@/data/types';
 import { cn } from '@/lib/utils';
 
 /** Logo d'entreprise ou d'école ; à défaut, ses initiales. */

@@ -9,7 +9,9 @@ import { SocialLinks } from '@/components/social-links';
 import { Tech } from '@/components/tech-icon';
 import { ExperienceTimeline } from '@/components/timeline';
 import { Button } from '@/components/ui/button';
-import { experiences, profile, skills } from '@/data/profile';
+import { experiences } from '@/data/experiences';
+import { profile } from '@/data/profile';
+import { skills } from '@/data/skills';
 import { getProjects } from '@/lib/content';
 
 export default async function HomePage() {

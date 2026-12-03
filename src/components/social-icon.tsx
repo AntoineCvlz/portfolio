@@ -1,6 +1,6 @@
 import { Mail } from 'lucide-react';
 
-import type { SocialKey } from '@/data/profile';
+import type { SocialKey } from '@/data/types';
 
 /**
  * Lucide ne fournit plus d'icônes de marques : GitHub et LinkedIn

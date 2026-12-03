@@ -5,7 +5,9 @@ import { Reveal } from '@/components/reveal';
 import { Section } from '@/components/section';
 import { Tech } from '@/components/tech-icon';
 import { EducationTimeline, ExperienceTimeline } from '@/components/timeline';
-import { certifications, education, experiences, skills } from '@/data/profile';
+import { certifications, education } from '@/data/education';
+import { experiences } from '@/data/experiences';
+import { skills } from '@/data/skills';
 
 export const metadata: Metadata = {
   title: 'Parcours',

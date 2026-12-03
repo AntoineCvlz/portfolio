@@ -1,7 +1,7 @@
 import { OrgLogo } from '@/components/org-logo';
 import { Tags } from '@/components/tags';
 import { Badge } from '@/components/ui/badge';
-import type { Education, Experience, Logo } from '@/data/profile';
+import type { Education, Experience, Logo } from '@/data/types';
 import { cn } from '@/lib/utils';
 
 /* ------------------------------------------------------------------ */

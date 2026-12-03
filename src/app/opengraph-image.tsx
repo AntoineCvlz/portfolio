@@ -1,6 +1,7 @@
 import { ImageResponse } from 'next/og';
 
-import { profile, skills } from '@/data/profile';
+import { profile } from '@/data/profile';
+import { skills } from '@/data/skills';
 import { SITE_URL } from '@/lib/site';
 
 /** Aperçu affiché lors d'un partage (LinkedIn, Slack…), généré au build. */
