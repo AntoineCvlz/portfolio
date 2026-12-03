@@ -16,7 +16,8 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
-  reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : [['list'], ['html', { open: 'never' }]],
+  // Rapports : console, HTML Playwright (playwright-report/) et EcoIndex (playwright-report/ecoindex.html).
+  reporter: [[process.env.CI ? 'github' : 'list'], ['html', { open: 'never' }], ['./tests/ecoindex-reporter.js']],
   use: {
     baseURL: `http://localhost:${PORT}`,
     channel,

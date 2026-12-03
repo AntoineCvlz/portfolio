@@ -1,5 +1,7 @@
 # Vérifie le site à chaque push et pull request sur main :
-# accessibilité (WCAG 2.2 AA), clavier, affichage à 320 px, SEO et langues.
+# accessibilité (WCAG 2.2 AA), clavier, affichage à 320 px, SEO, langues et EcoIndex.
+# Sur main, les rapports sont publiés sur GitHub Pages :
+# https://antoinecvlz.github.io/portfolio/ (tests) et /ecoindex.html (écoconception).
 name: Tests
 
 on:
@@ -38,10 +40,35 @@ jobs:
       - name: Lancer les tests
         run: npm run test:e2e
 
-      - name: Conserver le rapport en cas d'échec
-        if: failure()
+      # Rapports téléchargeables depuis la page du run (section Artifacts) :
+      # index.html (rapport Playwright) et ecoindex.html (notes d'écoconception).
+      - name: Conserver les rapports
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: rapport-playwright
+          name: rapports
           path: playwright-report/
-          retention-days: 7
+          retention-days: 30
+
+      - name: Préparer la publication des rapports
+        if: always() && github.event_name == 'push'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: playwright-report/
+
+  # Publie les derniers rapports, même si des tests échouent (le rapport le montre alors).
+  rapports:
+    name: Publier les rapports
+    needs: tests
+    if: always() && github.event_name == 'push' && needs.tests.result != 'cancelled'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Publier sur GitHub Pages
+        id: deploy
+        uses: actions/deploy-pages@v4

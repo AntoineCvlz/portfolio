@@ -43,6 +43,7 @@ Certifications : MOOC ANSSI, Atelier RGPD, Certification Voltaire, PIX, Cambridg
 
 - [Parcours](https://antoine-cuvilliez.fr/parcours)
 - [À propos](https://antoine-cuvilliez.fr/a-propos)
+- [À propos du site : écoconception et accessibilité](https://antoine-cuvilliez.fr/a-propos-du-site)
 - [English version](https://antoine-cuvilliez.fr/en)
 - [JSON Resume](https://antoine-cuvilliez.fr/resume.json)
 - [LinkedIn](https://www.linkedin.com/in/antoine-cuvilliez/)

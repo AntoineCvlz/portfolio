@@ -224,6 +224,7 @@ Privilégier :
 - Pas de traceurs, de vidéos ni de services tiers sans réelle utilité.
 - Mesurer le poids des pages après chaque ajout significatif.
 - Chaque page doit garder la note EcoIndex A (test `tests/ecodesign.spec.js`, lancé en CI) : au plus 200 Ko, 15 requêtes et 400 éléments HTML.
+- Les résultats publiés sur « À propos du site » (tableau EcoIndex, date de mesure) se mettent à jour après une modification importante ; les mentions légales si l'hébergeur change.
 
 ## 8. Accessibilité
 

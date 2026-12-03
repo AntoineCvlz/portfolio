@@ -13,11 +13,15 @@ export const PAGES = /** @type {const} */ ([
   { path: '/projets', lang: 'fr' },
   { path: '/parcours', lang: 'fr' },
   { path: '/a-propos', lang: 'fr' },
+  { path: '/a-propos-du-site', lang: 'fr' },
+  { path: '/mentions-legales', lang: 'fr' },
   ...slugs.map((slug) => ({ path: `/projets/${slug}`, lang: 'fr' })),
   { path: '/en', lang: 'en' },
   { path: '/en/projects', lang: 'en' },
   { path: '/en/background', lang: 'en' },
   { path: '/en/about', lang: 'en' },
+  { path: '/en/about-this-site', lang: 'en' },
+  { path: '/en/legal-notice', lang: 'en' },
   ...slugs.map((slug) => ({ path: `/en/projects/${slug}`, lang: 'en' })),
 ]);
 
@@ -28,5 +32,7 @@ export const TRANSLATIONS = [
   ['/projets', '/en/projects'],
   ['/parcours', '/en/background'],
   ['/a-propos', '/en/about'],
+  ['/a-propos-du-site', '/en/about-this-site'],
+  ['/mentions-legales', '/en/legal-notice'],
   ...slugs.map((slug) => /** @type {[string, string]} */ ([`/projets/${slug}`, `/en/projects/${slug}`])),
 ];

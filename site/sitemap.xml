@@ -154,4 +154,32 @@
 <lastmod>2026-12-03T11:12:57.900Z</lastmod>
 <priority>0.5</priority>
 </url>
+<url>
+<loc>https://antoine-cuvilliez.fr/a-propos-du-site</loc>
+<xhtml:link rel="alternate" hreflang="fr" href="https://antoine-cuvilliez.fr/a-propos-du-site" />
+<xhtml:link rel="alternate" hreflang="en" href="https://antoine-cuvilliez.fr/en/about-this-site" />
+<lastmod>2026-12-03T13:37:54.565Z</lastmod>
+<priority>0.3</priority>
+</url>
+<url>
+<loc>https://antoine-cuvilliez.fr/en/about-this-site</loc>
+<xhtml:link rel="alternate" hreflang="fr" href="https://antoine-cuvilliez.fr/a-propos-du-site" />
+<xhtml:link rel="alternate" hreflang="en" href="https://antoine-cuvilliez.fr/en/about-this-site" />
+<lastmod>2026-12-03T13:37:54.565Z</lastmod>
+<priority>0.2</priority>
+</url>
+<url>
+<loc>https://antoine-cuvilliez.fr/mentions-legales</loc>
+<xhtml:link rel="alternate" hreflang="fr" href="https://antoine-cuvilliez.fr/mentions-legales" />
+<xhtml:link rel="alternate" hreflang="en" href="https://antoine-cuvilliez.fr/en/legal-notice" />
+<lastmod>2026-12-03T13:37:54.565Z</lastmod>
+<priority>0.3</priority>
+</url>
+<url>
+<loc>https://antoine-cuvilliez.fr/en/legal-notice</loc>
+<xhtml:link rel="alternate" hreflang="fr" href="https://antoine-cuvilliez.fr/mentions-legales" />
+<xhtml:link rel="alternate" hreflang="en" href="https://antoine-cuvilliez.fr/en/legal-notice" />
+<lastmod>2026-12-03T13:37:54.565Z</lastmod>
+<priority>0.2</priority>
+</url>
 </urlset>

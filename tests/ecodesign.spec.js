@@ -1,6 +1,4 @@
 // @ts-check
-import fs from 'node:fs';
-
 import { expect, test } from '@playwright/test';
 
 import { ecoIndex } from './ecoindex.js';
@@ -44,12 +42,8 @@ for (const { path } of PAGES) {
     });
     const result = ecoIndex(metrics);
 
-    const summary = `${result.grade} (${result.score}/100) — ${metrics.dom} éléments, ${metrics.requests} requêtes, ${metrics.sizeKb} Ko — ${result.ghg} gCO2e, ${result.water} cl d'eau`;
-    testInfo.annotations.push({ type: 'EcoIndex', description: summary });
-    // Sur GitHub Actions, le résultat s'affiche dans le résumé du run.
-    if (process.env.GITHUB_STEP_SUMMARY) {
-      fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `- EcoIndex \`${path}\` : ${summary}\n`);
-    }
+    // Mesures transmises au rapport EcoIndex (tests/ecoindex-reporter.js).
+    testInfo.annotations.push({ type: 'ecoindex', description: JSON.stringify({ path, ...metrics, ...result }) });
 
     expect(result.grade, `EcoIndex ${result.score}/100`).toBe(BUDGET.grade);
     expect(metrics.sizeKb, 'poids transféré (Ko)').toBeLessThanOrEqual(BUDGET.sizeKb);
