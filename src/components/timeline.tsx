@@ -142,7 +142,8 @@ export function EducationTimeline({ items, locale }: { items: Education[]; local
       getKey={(ed) => `${t(ed.title, 'fr')}-${ed.end}`}
       renderItem={(ed) => (
         <>
-          <p>{t(ed.title, locale)}</p>
+          {/* Intitulé officiel resté en français sur la version anglaise : langue signalée (WCAG 3.1.2). */}
+          <p lang={typeof ed.title === 'string' && locale !== 'fr' ? 'fr' : undefined}>{t(ed.title, locale)}</p>
           <p className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
             <span className="tabular-nums">{formatRange(locale, ed.start, ed.end)}</span>
             {ed.rncp && (

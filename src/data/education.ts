@@ -3,14 +3,11 @@ import type { Education, Text } from './types';
 
 /**
  * Formations, du plus récent au plus ancien. Dates au format « AAAA-MM ».
- * Les intitulés français sont les titres officiels ; l'anglais en donne la traduction.
+ * Intitulés officiels, gardés en français dans la version anglaise (pas de traduction officielle).
  */
 export const education: Education[] = [
   {
-    title: {
-      fr: 'Manager en architecture et applications logicielles des systèmes d’information',
-      en: 'Information Systems Software Architecture and Applications Manager',
-    },
+    title: 'Manager en architecture et applications logicielles des systèmes d’information',
     school: 'CESI',
     rncp: { code: 'RNCP38778', level: 7 },
     location: 'Lille',
@@ -21,10 +18,7 @@ export const education: Education[] = [
   {
     // Parcours débuté en août 2023 : fiche RNCP31678 (remplacée par RNCP37873
     // pour les parcours débutés à partir du 18/12/2023). À vérifier sur le diplôme.
-    title: {
-      fr: 'Concepteur développeur d’applications (Bachelor)',
-      en: 'Application Designer and Developer (Bachelor)',
-    },
+    title: 'Concepteur développeur d’applications (Bachelor)',
     school: 'CESI',
     rncp: { code: 'RNCP31678', level: 6 },
     location: 'Lille',
@@ -33,10 +27,7 @@ export const education: Education[] = [
     end: '2024-10',
   },
   {
-    title: {
-      fr: 'BTS Services informatiques aux organisations, option B « Solutions logicielles et applications métiers » (SLAM)',
-      en: 'BTS (two-year higher national diploma) in IT Services for Organisations, software solutions and business applications track (SLAM)',
-    },
+    title: 'BTS Services informatiques aux organisations, option B « Solutions logicielles et applications métiers » (SLAM)',
     school: 'Ensemble Saint Luc',
     rncp: { code: 'RNCP35340', level: 5 },
     location: 'Cambrai',
@@ -45,7 +36,7 @@ export const education: Education[] = [
     end: '2023-06',
   },
   {
-    title: { fr: 'Baccalauréat général', en: 'French general baccalaureate (high school diploma)' },
+    title: 'Baccalauréat général',
     school: 'Lycée Arthur Rimbaud',
     location: 'Sin-le-Noble',
     logo: LOGOS.arthurRimbaud,

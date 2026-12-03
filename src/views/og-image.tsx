@@ -12,10 +12,18 @@ export function ogAlt(locale: Locale) {
   return `${profile.name} — ${t(profile.role, locale)}`;
 }
 
-export function renderOgImage(locale: Locale) {
+/** Contenu d'une image de projet (sinon : le profil). */
+export interface OgContent {
+  title: string;
+  subtitle: string;
+  stack: string[];
+}
+
+export function renderOgImage(locale: Locale, content?: OgContent) {
+  const title = content?.title ?? profile.name;
+  const subtitle = content?.subtitle ?? t(profile.role, locale);
   // Les 6 premières technos tiennent sur une ligne.
-  const stack = techSkills
-    .flatMap((group) => group.items.map((item) => t(item, locale)))
+  const stack = (content?.stack ?? techSkills.flatMap((group) => group.items.map((item) => t(item, locale))))
     .slice(0, 6)
     .join('  ·  ');
 
@@ -39,8 +47,8 @@ export function renderOgImage(locale: Locale) {
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column' }}>
-          <div style={{ fontSize: 84, fontWeight: 600, letterSpacing: '-0.03em' }}>{profile.name}</div>
-          <div style={{ marginTop: 12, fontSize: 40, color: '#5f5f68' }}>{t(profile.role, locale)}</div>
+          <div style={{ fontSize: 84, fontWeight: 600, letterSpacing: '-0.03em' }}>{title}</div>
+          <div style={{ marginTop: 12, fontSize: 40, color: '#5f5f68' }}>{subtitle}</div>
         </div>
 
         <div

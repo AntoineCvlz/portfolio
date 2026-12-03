@@ -79,7 +79,7 @@ export function RootLayout({ locale, children }: { locale: Locale; children: Rea
           {dict.nav.skip}
         </a>
         <Header locale={locale} />
-        <main id="contenu" className="mx-auto w-full max-w-2xl flex-1 px-5 pt-12 pb-24 sm:px-6 sm:pt-20">
+        <main id="contenu" className="mx-auto w-full max-w-2xl flex-1 px-4 pt-12 pb-24 sm:px-6 sm:pt-20">
           {children}
         </main>
         <Footer locale={locale} />

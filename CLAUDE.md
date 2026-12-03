@@ -264,6 +264,7 @@ Le site doit être parfaitement utilisable sur :
 - Conserver une architecture simple.
 - Ne pas casser les fonctionnalités existantes.
 - Vérifier les builds après les modifications.
+- Lancer les tests de bout en bout (`npm run test:e2e`, Playwright + axe-core) : accessibilité WCAG 2.2 AA en thèmes clair et sombre, clavier, affichage à 320 px, SEO et langues, sur toutes les pages. Ils doivent tous passer.
 
 ## 11. Résultat attendu
 

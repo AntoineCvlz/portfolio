@@ -63,7 +63,12 @@ export async function projectMetadata(slug: string, locale: Locale): Promise<Met
       canonical: projectPath(slug, locale),
       languages: languageAlternates({ fr: projectPath(slug, 'fr'), en: projectPath(slug, 'en') }),
     },
-    openGraph: { type: 'article', images: project.cover ? [project.cover] : undefined },
+    openGraph: {
+      type: 'article',
+      locale: locale === 'fr' ? 'fr_FR' : 'en_GB',
+      siteName: profile.name,
+      ...(project.cover && { images: [project.cover] }),
+    },
   };
 }
 

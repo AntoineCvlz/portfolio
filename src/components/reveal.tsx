@@ -18,7 +18,9 @@ interface RevealProps {
 export function Reveal({ children, index = 0, className, as: Component = 'div', ...rest }: RevealProps) {
   return (
     <Component
-      className={cn('reveal', className)}
+      // Le premier bloc (index 0 : en-tête de page, présentation) s'affiche sans animation :
+      // c'est le contenu principal, il doit apparaître immédiatement (LCP).
+      className={cn(index > 0 && 'reveal', className)}
       style={index ? ({ '--reveal-delay': `${index * 70}ms` } as React.CSSProperties) : undefined}
       {...rest}
     >

@@ -149,7 +149,7 @@
   }
 }
 
-/* Apparition au chargement (composant <Reveal>), sans JavaScript. */
+/* Apparition au chargement des sections (composant <Reveal>), sans JavaScript. */
 @keyframes reveal {
   from {
     opacity: 0;
