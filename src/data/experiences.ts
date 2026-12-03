@@ -37,6 +37,7 @@ export const experiences: Experience[] = [
     company: 'SET',
     role: 'Développeur web',
     contract: 'Stage',
+    logo: LOGOS.set,
     location: 'Cambrai',
     start: 'Juin 2022',
     end: 'Juin 2022',
