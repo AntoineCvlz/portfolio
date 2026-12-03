@@ -11,7 +11,7 @@ import { Tech } from '@/components/tech-icon';
 import { ExperienceTimeline } from '@/components/timeline';
 import { Button } from '@/components/ui/button';
 import { experiences } from '@/data/experiences';
-import { profile } from '@/data/profile';
+import { profile, socials } from '@/data/profile';
 import { skills } from '@/data/skills';
 import { getProjects } from '@/lib/content';
 import { personJsonLd } from '@/lib/resume';
@@ -24,6 +24,7 @@ export default async function HomePage() {
     .filter((group) => group.label !== 'Langues')
     .flatMap((group) => group.items)
     .slice(0, 8);
+  const linkedin = socials.find((s) => s.key === 'linkedin');
 
   return (
     <>
@@ -94,6 +95,15 @@ export default async function HomePage() {
           <a href={`mailto:${profile.email}`} className="link text-foreground">
             {profile.email}
           </a>
+          {linkedin && (
+            <>
+              {' '}ou sur{' '}
+              <a href={linkedin.href} target="_blank" rel="noopener noreferrer me" className="link text-foreground">
+                LinkedIn
+                <span className="sr-only"> (nouvel onglet)</span>
+              </a>
+            </>
+          )}
           .
         </p>
       </Section>
