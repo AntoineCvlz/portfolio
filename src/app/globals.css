@@ -108,21 +108,44 @@
   }
 
   .prose-portfolio {
-    @apply prose prose-zinc max-w-none dark:prose-invert;
+    @apply prose max-w-none;
+  }
+
+  /*
+   * Couleurs du contenu MDX. Le sélecteur :root renforce la priorité : le plugin
+   * typography redéclare ses couleurs (gris) dans un bloc @supports qui, sinon,
+   * l'emporterait. Les variables du site suivent déjà le thème clair/sombre,
+   * d'où l'absence de prose-invert.
+   */
+  :root .prose-portfolio {
     --tw-prose-body: var(--muted-foreground);
     --tw-prose-headings: var(--foreground);
+    --tw-prose-lead: var(--muted-foreground);
     --tw-prose-links: var(--foreground);
     --tw-prose-bold: var(--foreground);
-    --tw-prose-quotes: var(--muted-foreground);
-    --tw-prose-hr: var(--border);
+    --tw-prose-counters: var(--muted-foreground);
     --tw-prose-bullets: var(--border);
-    --tw-prose-invert-body: var(--muted-foreground);
-    --tw-prose-invert-headings: var(--foreground);
-    --tw-prose-invert-links: var(--foreground);
-    --tw-prose-invert-bold: var(--foreground);
-    --tw-prose-invert-quotes: var(--muted-foreground);
-    --tw-prose-invert-hr: var(--border);
-    --tw-prose-invert-bullets: var(--border);
+    --tw-prose-hr: var(--border);
+    --tw-prose-quotes: var(--muted-foreground);
+    --tw-prose-quote-borders: var(--border);
+    --tw-prose-captions: var(--muted-foreground);
+    --tw-prose-kbd: var(--foreground);
+    --tw-prose-code: var(--foreground);
+    --tw-prose-pre-code: var(--foreground);
+    --tw-prose-pre-bg: var(--muted);
+    --tw-prose-th-borders: var(--border);
+    --tw-prose-td-borders: var(--border);
+  }
+
+  /* Encadré (« > … » en MDX) : note sobre, aux couleurs du thème actif. */
+  .prose-portfolio blockquote {
+    font-style: normal;
+    font-weight: 400;
+  }
+
+  .prose-portfolio blockquote p::before,
+  .prose-portfolio blockquote p::after {
+    content: none;
   }
 }
 

@@ -8,7 +8,6 @@ import { Mdx } from '@/components/mdx';
 import { Reveal } from '@/components/reveal';
 import { Tags } from '@/components/tags';
 import { getProject, getProjects } from '@/lib/content';
-import { formatPeriod } from '@/lib/date';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -34,7 +33,7 @@ export default async function ProjectPage({ params }: Props) {
   const project = await getProject((await params).slug);
   if (!project) notFound();
 
-  const { title, description, start, end, context, role, stack, cover, coverAlt, demo, repo, body } = project;
+  const { title, description, context, role, stack, cover, coverAlt, demo, repo, body } = project;
   const links = [
     demo && { label: 'Démo', href: demo },
     repo && { label: 'Code source', href: repo },
@@ -55,10 +54,6 @@ export default async function ProjectPage({ params }: Props) {
           <p className="mt-3 text-lg text-muted-foreground">{description}</p>
 
           <dl className="mt-8 grid grid-cols-2 gap-4 border-y py-5 text-sm sm:grid-cols-3">
-            <div>
-              <dt className="text-muted-foreground">Période</dt>
-              <dd className="mt-1 tabular-nums">{formatPeriod(start, end)}</dd>
-            </div>
             {context && (
               <div>
                 <dt className="text-muted-foreground">Cadre</dt>
