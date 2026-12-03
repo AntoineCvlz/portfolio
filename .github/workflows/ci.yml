@@ -23,10 +23,10 @@ jobs:
 
     steps:
       - name: Récupérer le code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Installer Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -44,7 +44,7 @@ jobs:
       # index.html (rapport Playwright) et ecoindex.html (notes d'écoconception).
       - name: Conserver les rapports
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: rapports
           path: playwright-report/
@@ -52,7 +52,7 @@ jobs:
 
       - name: Préparer la publication des rapports
         if: always() && github.event_name == 'push'
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: playwright-report/
 
@@ -71,4 +71,4 @@ jobs:
     steps:
       - name: Publier sur GitHub Pages
         id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
