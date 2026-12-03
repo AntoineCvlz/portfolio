@@ -30,7 +30,11 @@ tests/                       tests Playwright + axe et serveur local
 | `npm start` | prévisualiser le site sur http://localhost:3001 |
 | `npm run test:e2e` | tester toutes les pages : accessibilité WCAG 2.2 AA, clavier, affichage à 320 px, SEO, langues |
 
-Node.js 22 ou plus. Les tests utilisent Microsoft Edge déjà installé.
+Node.js 22 ou plus. En local, les tests utilisent Microsoft Edge déjà installé.
+
+## Intégration continue
+
+À chaque push et pull request sur `main`, GitHub Actions (`.github/workflows/ci.yml`) lance tous les tests sur Chromium. En cas d'échec, le rapport Playwright est disponible dans les artefacts du run.
 
 ## Modifier le contenu
 

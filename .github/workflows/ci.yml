@@ -1,0 +1,47 @@
+# Vérifie le site à chaque push et pull request sur main :
+# accessibilité (WCAG 2.2 AA), clavier, affichage à 320 px, SEO et langues.
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# Un seul run par branche : un nouveau push annule le précédent.
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: Tests du site
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Installer les outils de test
+        run: npm ci
+
+      - name: Installer le navigateur (Chromium)
+        run: npx playwright install --with-deps chromium
+
+      - name: Lancer les tests
+        run: npm run test:e2e
+
+      - name: Conserver le rapport en cas d'échec
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapport-playwright
+          path: playwright-report/
+          retention-days: 7
