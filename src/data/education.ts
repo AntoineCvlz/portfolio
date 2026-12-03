@@ -39,6 +39,9 @@ export const education: Education[] = [
     logo: LOGOS.arthurRimbaud,
     start: 'Sept. 2018',
     end: 'Juil. 2021',
+    // Intitulés officiels de la réforme du bac 2021 (spécialités, option facultative, section).
+    description:
+      'Spécialités Mathématiques, Physique-chimie et Numérique et sciences informatiques (NSI). Option Mathématiques expertes, section européenne.',
   },
 ];
 
