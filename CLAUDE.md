@@ -223,6 +223,7 @@ Privilégier :
 - Images pré-optimisées (WebP, au plus 2× la taille d'affichage).
 - Pas de traceurs, de vidéos ni de services tiers sans réelle utilité.
 - Mesurer le poids des pages après chaque ajout significatif.
+- Chaque page doit garder la note EcoIndex A (test `tests/ecodesign.spec.js`, lancé en CI) : au plus 200 Ko, 15 requêtes et 400 éléments HTML.
 
 ## 8. Accessibilité
 
