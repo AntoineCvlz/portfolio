@@ -27,7 +27,8 @@ export default defineConfig({
   },
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Edge'], channel } },
-    { name: 'mobile', use: { ...devices['Pixel 7'], channel } },
+    // L'EcoIndex se mesure une seule fois, sur écran d'ordinateur (méthode officielle).
+    { name: 'mobile', use: { ...devices['Pixel 7'], channel }, testIgnore: /ecodesign\.spec\.js$/ },
   ],
   webServer: {
     command: `node tests/serve.js ${PORT}`,

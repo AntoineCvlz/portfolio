@@ -23,8 +23,6 @@ test.use({ viewport: { width: 1920, height: 1080 } });
 
 for (const { path } of PAGES) {
   test(`EcoIndex — ${path}`, async ({ page }, testInfo) => {
-    test.skip(testInfo.project.name !== 'desktop', 'Mesure unique, sur écran 1920 × 1080');
-
     await page.goto(path, { waitUntil: 'networkidle' });
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     await page.waitForLoadState('networkidle');
