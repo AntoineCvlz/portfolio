@@ -70,7 +70,7 @@ Site statique classique, sans framework ni étape de build, publié tel quel dep
 
 - HTML : une page = un fichier `index.html` dans son dossier (ex. `site/projets/lest/index.html`).
 - CSS : une seule feuille, `site/assets/css/style.css`, en classes sémantiques (`.timeline`, `.btn`…) et variables CSS pour le thème.
-- JavaScript : uniquement `site/assets/js/theme.js` (thème clair / sombre). Aucun autre script.
+- JavaScript : uniquement `site/assets/js/theme.js` (thème clair par défaut, sombre au choix du visiteur, mémorisé). Aucun autre script.
 - Icônes : SVG en ligne (tracés Lucide) et sprite des technos `site/assets/icons/tech.svg` (Simple Icons).
 - Images : `site/assets/images/` (`logos/` des entreprises et écoles, `projets/` pour les captures, `partage/` pour les images Open Graph 1200 × 630).
 - Animations : en CSS uniquement.

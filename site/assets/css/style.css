@@ -220,6 +220,11 @@ button {
   .reveal {
     animation: reveal 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0s) both;
   }
+
+  /* Fondu entre deux pages du site (navigateurs compatibles, aucun JavaScript). */
+  @view-transition {
+    navigation: auto;
+  }
 }
 
 /* 4. Mise en page ------------------------------------------------------- */
@@ -1176,4 +1181,80 @@ button {
   line-height: var(--leading-xl);
   font-weight: 600;
   letter-spacing: -0.025em;
+}
+
+/* 10. Impression -------------------------------------------------------- */
+
+/* Version papier (Ctrl+P) : thème clair, sans navigation ni boutons, adresses des liens affichées. */
+@media print {
+  @page {
+    margin: 1.5cm;
+  }
+
+  :root,
+  .dark {
+    --background: #fff;
+    --foreground: #000;
+    --muted: #fff;
+    --muted-foreground: #3f3f46;
+    --border: #d4d4d8;
+    --brand: #2f5d50;
+  }
+
+  html {
+    font-size: 10.5pt;
+  }
+
+  .container {
+    max-width: none;
+    padding-inline: 0;
+  }
+
+  .skip-link,
+  .nav__actions,
+  .hero__actions,
+  .page-header__actions,
+  .section__more,
+  .back-link,
+  .project-card__arrow,
+  .site-footer__legal {
+    display: none;
+  }
+
+  .site-header {
+    padding-top: 0;
+  }
+
+  .site-main {
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .reveal {
+    animation: none;
+  }
+
+  h1,
+  h2,
+  h3,
+  .section__head {
+    break-after: avoid;
+  }
+
+  .timeline__item,
+  .project-list > li,
+  .project__meta,
+  .gallery,
+  tr {
+    break-inside: avoid;
+  }
+
+  .social__link[href^="http"]::after,
+  .prose a[href^="http"]::after,
+  .project__link[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+    color: var(--muted-foreground);
+    word-break: break-all;
+  }
 }

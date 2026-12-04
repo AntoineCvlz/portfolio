@@ -23,7 +23,8 @@ async function audit(page) {
 for (const { path } of PAGES) {
   for (const scheme of /** @type {const} */ (['light', 'dark'])) {
     test(`axe WCAG 2.2 AA — ${path} (${scheme})`, async ({ page }) => {
-      await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
+      // Thème sombre : choix mémorisé du visiteur (le site s'affiche en clair par défaut).
+      if (scheme === 'dark') await page.addInitScript(() => localStorage.setItem('theme', 'dark'));
       await page.goto(path);
       await expect(page.locator('html')).toHaveClass(scheme === 'dark' ? /dark/ : /^(?!.*dark)/);
       await audit(page);

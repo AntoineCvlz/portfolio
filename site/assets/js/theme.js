@@ -1,9 +1,8 @@
-// Thème clair / sombre, intégré dans <head> de chaque page (aucun fichier JS à télécharger).
-// Appliqué avant l'affichage (pas de flash), suit le système tant qu'aucun choix n'est
-// enregistré, et gère le bouton [data-theme-toggle].
+// Thème clair / sombre, chargé dans <head> de chaque page.
+// Appliqué avant l'affichage (pas de flash) : thème clair par défaut, sombre seulement
+// si le visiteur l'a choisi avec le bouton [data-theme-toggle] (choix mémorisé).
 (() => {
   const root = document.documentElement;
-  const media = matchMedia('(prefers-color-scheme: dark)');
   const stored = () => {
     try {
       return localStorage.getItem('theme');
@@ -16,8 +15,7 @@
     root.style.colorScheme = dark ? 'dark' : 'light';
   };
 
-  apply(stored() ? stored() === 'dark' : media.matches);
-  media.addEventListener('change', (event) => stored() || apply(event.matches));
+  apply(stored() === 'dark');
 
   addEventListener('click', (event) => {
     if (!(event.target instanceof Element) || !event.target.closest('[data-theme-toggle]')) return;

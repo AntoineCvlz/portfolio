@@ -2,7 +2,9 @@
 /**
  * Serveur local minimal pour prévisualiser le dossier site/ (aucune dépendance) :
  * « /projets » sert projets/index.html, une adresse inconnue renvoie 404.html avec le statut 404,
- * comme l'hébergement. Sert à `npm start` et aux tests. Usage : `node tests/serve.js [port]`.
+ * comme l'hébergement. Les en-têtes de sécurité de vercel.json sont appliqués aussi (les tests
+ * vérifient ainsi la politique de sécurité du contenu) ; le cache reste désactivé pour prévisualiser.
+ * Sert à `npm start` et aux tests. Usage : `node tests/serve.js [port]`.
  */
 import fs from 'node:fs';
 import http from 'node:http';
@@ -10,6 +12,21 @@ import path from 'node:path';
 
 const SITE = path.join(process.cwd(), 'site');
 const PORT = Number(process.argv[2] ?? process.env.PORT ?? 3001);
+
+/** Règles d'en-têtes de vercel.json (chaque « source » s'écrit aussi comme une expression régulière). */
+/** @type {{ source: string, headers: { key: string, value: string }[] }[]} */
+const RULES = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'vercel.json'), 'utf8')).headers ?? [];
+
+/** En-têtes de vercel.json qui s'appliquent à une URL, hors cache. */
+function headersFor(/** @type {string} */ pathname) {
+  /** @type {Record<string, string>} */
+  const headers = {};
+  for (const rule of RULES) {
+    if (!new RegExp(`^${rule.source}$`).test(pathname)) continue;
+    for (const { key, value } of rule.headers) if (key !== 'Cache-Control') headers[key] = value;
+  }
+  return headers;
+}
 
 /** @type {Record<string, string>} */
 const TYPES = {
@@ -43,6 +60,7 @@ http
     const file = resolve(pathname);
     const target = file ?? path.join(SITE, '404.html');
     response.writeHead(file ? 200 : 404, {
+      ...headersFor(pathname),
       'Content-Type': TYPES[path.extname(target)] ?? 'application/octet-stream',
       'Cache-Control': 'no-cache',
     });

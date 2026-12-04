@@ -9,8 +9,15 @@ import { PAGES, TRANSLATIONS } from './pages.js';
 
 for (const { path, lang } of PAGES) {
   test(`structure et SEO — ${path}`, async ({ page }) => {
-    const response = await page.goto(path);
+    // Aucune erreur dans la console (dont les blocages de la politique de sécurité du contenu).
+    /** @type {string[]} */
+    const errors = [];
+    page.on('console', (message) => message.type() === 'error' && errors.push(message.text()));
+    page.on('pageerror', (error) => errors.push(error.message));
+
+    const response = await page.goto(path, { waitUntil: 'networkidle' });
     expect(response?.status()).toBe(200);
+    expect(response?.headers()['content-security-policy']).toBeTruthy();
 
     // Langue, titre, description, canonical et traduction déclarés.
     await expect(page.locator('html')).toHaveAttribute('lang', lang);
@@ -44,6 +51,8 @@ for (const { path, lang } of PAGES) {
       const json = (await script.textContent()) ?? '';
       expect(() => JSON.parse(json)).not.toThrow();
     }
+
+    expect(errors, 'erreurs dans la console').toEqual([]);
   });
 
   test(`pas de défilement horizontal à 320 px — ${path}`, async ({ page }) => {
@@ -86,8 +95,9 @@ test('le focus clavier est toujours visible', async ({ page }) => {
   }
 });
 
-test('le bouton de thème bascule et mémorise le choix', async ({ page }) => {
-  await page.emulateMedia({ colorScheme: 'light' });
+test('le thème clair est affiché par défaut, le bouton bascule et mémorise le choix', async ({ page }) => {
+  // Même si le système est en mode sombre, le site s'ouvre en clair.
+  await page.emulateMedia({ colorScheme: 'dark' });
   await page.goto('/');
   const toggle = page.getByRole('button', { name: /thème/i });
   await expect(page.locator('html')).not.toHaveClass(/dark/);

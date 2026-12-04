@@ -1,0 +1,19 @@
+# Propose chaque mois, en une pull request par type, les mises à jour
+# des actions GitHub (ci.yml) et des outils de test (Playwright, axe-core).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ['*']
+
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      outils-de-test:
+        patterns: ['*']
