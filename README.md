@@ -40,7 +40,7 @@ Node.js 22 ou plus. En local, les tests utilisent Microsoft Edge déjà install�
 
 Dependabot (`.github/dependabot.yml`) propose chaque mois les mises à jour des actions et des outils de test.
 
-Un fichier prévu mais pas encore ajouté (ex. le CV en PDF) se déclare dans `PENDING` (`tests/links.spec.js`) : il est signalé sans faire échouer les tests. À retirer dès l'ajout du fichier.
+Un fichier prévu mais pas encore ajouté se déclare dans `PENDING` (`tests/links.spec.js`) : il est signalé sans faire échouer les tests. À retirer dès l'ajout du fichier.
 
 ## Rapports
 

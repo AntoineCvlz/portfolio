@@ -9,7 +9,7 @@ import { PAGES } from './pages.js';
  */
 
 /** Fichiers prévus mais pas encore ajoutés : signalés sans faire échouer les tests. À vider dès leur ajout. */
-const PENDING = ['/cv-antoine-cuvilliez.pdf'];
+const PENDING = [];
 
 for (const { path } of PAGES) {
   test(`liens internes — ${path}`, async ({ page, request }) => {
